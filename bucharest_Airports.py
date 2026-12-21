@@ -17,12 +17,14 @@ if not license_key:
 
 airports = ["henri-coanda", "baneasa"]
 
+proxy_url = os.getenv("PROXY_URL")
 browser = launch(
     license_key=license_key,
     headless=False,
     humanize=True,
     human_preset="careful",
     geoip=True,
+    proxy=proxy_url if proxy_url else None,
 )
 
 try:
