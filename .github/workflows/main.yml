@@ -9,6 +9,9 @@ on:
     - cron: '0 16 * * *'  # 18:00 EET: Second run for Bucharest Airports
   workflow_dispatch:      # Allows manual trigger from the Actions tab
 
+permissions:
+  contents: write         # Needed to commit and push scraped JSON files back to the repo
+
 jobs:
   run-scrapers:
     runs-on: ubuntu-latest
@@ -42,6 +45,33 @@ jobs:
         run: |
           # headless=False in cloakbrowser requires a virtual display (xvfb) on Linux runners
           xvfb-run --auto-servernum python bucharest_Airports.py
+
+      - name: Delete date folders older than 7 days
+        env:
+          TZ: Europe/Bucharest
+        run: |
+          CUTOFF=$(date -d "7 days ago" +%Y-%m-%d)
+          echo "Deleting folders older than $CUTOFF..."
+          for dir in [0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]; do
+            [ -d "$dir" ] || continue
+            if [[ "$dir" < "$CUTOFF" ]]; then
+              echo "Removing old folder: $dir"
+              git rm -rf --ignore-unmatch "$dir"
+              rm -rf "$dir"
+            fi
+          done
+
+      - name: Commit and push scraped JSON files
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- '*/flights_*.json' 'flights_*.json' || true
+          if git diff --staged --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "chore: update Bucharest flights & prune old data ($(date +'%Y-%m-%d %H:%M %Z'))"
+            git push
+          fi
 
       - name: Upload scraped JSON files
         if: always()
