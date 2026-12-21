@@ -5,7 +5,7 @@ on:
     # GitHub Actions uses UTC.
     # Romania is UTC+2 in winter (EET) and UTC+3 in summer (EEST).
     # 04:00 UTC = 06:00 EET (winter). Change to '0 3 * * *' in summer (EEST).
-    - cron: '0 4 * * *'   # 06:00 EET: Run Bucharest Airports (zi/noapte check)
+    - cron: '0 4 * * *'   # 06:00 EET: Run Bucharest Airports + regional airports
     - cron: '0 16 * * *'  # 18:00 EET: Second run for Bucharest Airports
   workflow_dispatch:      # Allows manual trigger from the Actions tab
 
@@ -35,7 +35,7 @@ jobs:
       - name: Install Python dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install cloakbrowser python-dotenv
+          pip install cloakbrowser python-dotenv requests beautifulsoup4 curl_cffi
 
       - name: Run bucharest_Airports.py
         env:
@@ -45,6 +45,14 @@ jobs:
         run: |
           # headless=False in cloakbrowser requires a virtual display (xvfb) on Linux runners
           xvfb-run --auto-servernum python bucharest_Airports.py
+
+      - name: Run regional airports (06:00 EET run or manual)
+        if: github.event.schedule == '0 4 * * *' || github.event_name == 'workflow_dispatch'
+        env:
+          PROXY_URL: ${{ secrets.PROXY_URL }}
+          TZ: Europe/Bucharest
+        run: |
+          python -c "import regional_Airports as r; r.parse_cra(); r.parse_bcm(); r.parse_clj(); r.parse_bay(); r.parse_suj()"
 
       - name: Delete date folders older than 7 days
         env:
@@ -69,7 +77,7 @@ jobs:
           if git diff --staged --quiet; then
             echo "No changes to commit."
           else
-            git commit -m "chore: update Bucharest flights & prune old data ($(date +'%Y-%m-%d %H:%M %Z'))"
+            git commit -m "chore: update airport flights & prune old data ($(date +'%Y-%m-%d %H:%M %Z'))"
             git push
           fi
 
@@ -77,6 +85,6 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: bucharest-flights-${{ github.run_id }}
+          name: airport-flights-${{ github.run_id }}
           path: "**/flights_*.json"
           retention-days: 7
