@@ -46,6 +46,13 @@ jobs:
           # headless=False in cloakbrowser requires a virtual display (xvfb) on Linux runners
           xvfb-run --auto-servernum python bucharest_Airports.py
 
+      - name: Run Cluj airport (every run)
+        env:
+          PROXY_URL: ${{ secrets.PROXY_URL }}
+          TZ: Europe/Bucharest
+        run: |
+          python -c "import regional_Airports as r; r.parse_clj()"
+          
       - name: Run regional airports (06:00 EET run or manual)
         if: github.event.schedule == '0 4 * * *' || github.event_name == 'workflow_dispatch'
         env:
