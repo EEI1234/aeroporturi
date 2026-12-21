@@ -205,9 +205,11 @@ def parse_fids_flightradar(iata: str, origin: str) -> list[dict]:
         ),
     }
     flights = []
+    proxy_url = os.getenv("PROXY_URL")
+    proxies = {"http": proxy_url, "https": proxy_url} if proxy_url else None
     for direction in ['arrivals', 'departures']:
         url = f"https://fids.flightradar.live/api/schedules/{direction}/{iata.upper()}"
-        r = requests.get(url, headers=headers, timeout=25)
+        r = requests.get(url, headers=headers, proxies=proxies, timeout=25)
         r.raise_for_status()
         data = r.json()
         items = data if isinstance(data, list) else (data.get("data") or data.get("flights") or [])
@@ -343,9 +345,8 @@ def parse_suj():
     return flights
         
 if __name__ == "__main__":
-    #parse_clj()
-    #parse_cra()
-    #parse_bay()
-    #parse_bcm()
-    #parse_suj()
-    pass
+    parse_clj()
+    parse_cra()
+    parse_bay()
+    parse_bcm()
+    parse_suj()
