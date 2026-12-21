@@ -205,7 +205,7 @@ def parse_fids_flightradar(iata: str, origin: str) -> list[dict]:
         ),
     }
     flights = []
-    proxy_url = os.getenv("PROXY_URL")
+    proxy_url = os.getenv("PROXY_URL", "").strip() or None
     proxies = {"http": proxy_url, "https": proxy_url} if proxy_url else None
     for direction in ['arrivals', 'departures']:
         url = f"https://fids.flightradar.live/api/schedules/{direction}/{iata.upper()}"
