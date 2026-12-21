@@ -6,7 +6,7 @@ on:
     # Romania is UTC+2 in winter (EET) and UTC+3 in summer (EEST).
     # 04:00 UTC = 06:00 EET (winter). Change to '0 3 * * *' in summer (EEST).
     - cron: '0 4 * * *'   # 06:00 EET: Run Bucharest Airports + regional airports
-    - cron: '0 16 * * *'  # 18:00 EET: Second run for Bucharest Airports
+    - cron: '0 22 * * *'  # 18:00 EET: Second run for Bucharest Airports
   workflow_dispatch:      # Allows manual trigger from the Actions tab
 
 permissions:
