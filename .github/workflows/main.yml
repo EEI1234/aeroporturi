@@ -4,9 +4,9 @@ on:
   schedule:
     # GitHub Actions uses UTC.
     # Romania is UTC+2 in winter (EET) and UTC+3 in summer (EEST).
-    # 04:00 UTC = 06:00 EET (winter). Change to '0 3 * * *' in summer (EEST).
-    - cron: '0 4 * * *'   # 06:00 EET: Run Bucharest Airports + regional airports
-    - cron: '0 22 * * *'  # 18:00 EET: Second run for Bucharest Airports
+    # Summer (EEST) equivalents: '0 3 * * *' (06:00) and '0 21 * * *' (00:00).
+    - cron: '0 4 * * *'   # 06:00 EET: Run Bucharest + Cluj + other regional airports
+    - cron: '0 22 * * *'  # 00:00 EET: Second run for Bucharest + Cluj (covers 00:00–06:00)
   workflow_dispatch:      # Allows manual trigger from the Actions tab
 
 permissions:
@@ -52,14 +52,14 @@ jobs:
           TZ: Europe/Bucharest
         run: |
           python -c "import regional_Airports as r; r.parse_clj()"
-          
-      - name: Run regional airports (06:00 EET run or manual)
-        if: github.event.schedule == '0 4 * * *' || github.event_name == 'workflow_dispatch'
+
+      - name: Run other regional airports (06:00 EET run or manual)
+        if: github.event.schedule != '0 22 * * *'
         env:
           PROXY_URL: ${{ secrets.PROXY_URL }}
           TZ: Europe/Bucharest
         run: |
-          python -c "import regional_Airports as r; r.parse_cra(); r.parse_bcm(); r.parse_clj(); r.parse_bay(); r.parse_suj()"
+          python -c "import regional_Airports as r; r.parse_cra(); r.parse_bcm(); r.parse_bay(); r.parse_suj()"
 
       - name: Delete date folders older than 7 days
         env:
@@ -87,7 +87,6 @@ jobs:
             git commit -m "chore: update airport flights & prune old data ($(date +'%Y-%m-%d %H:%M %Z'))"
             git push
           fi
-
 
       - name: Upload scraped JSON files
         if: always()
