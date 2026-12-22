@@ -52,13 +52,10 @@ try:
             try:
                 data = json.loads(raw_text)
                 today_date = dt.now().date()
-                if airport == 'henri-coanda' or airport == 'baneasa':
-                    if dt.now().hour < 6:
-                        filename = f"flights_{airport}_{today_date}_noapte.json"
-                    else:
-                        filename = f"flights_{airport}_{today_date}_zi.json"
+                if dt.now().hour < 6:
+                    filename = f"flights_{airport}_{today_date}_noapte.json"
                 else:
-                    filename = f"flights_{airport}_{today_date}.json"
+                    filename = f"flights_{airport}_{today_date}_zi.json"
                 script_dir = os.path.dirname(os.path.abspath(__file__))
                 script_sub_dir = Path(os.path.join(script_dir,f'{today_date}'))
                 script_sub_dir.mkdir(parents=True,exist_ok=True)
