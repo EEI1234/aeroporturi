@@ -130,7 +130,10 @@ def parse_clj() -> list[dict]:
         script_dir = os.path.dirname(os.path.abspath(__file__))
         script_sub_dir = Path(os.path.join(script_dir,f'{dt.now().date()}'))
         script_sub_dir.mkdir(parents=True,exist_ok=True)
-        out_path = os.path.join(script_sub_dir, f"flights_{airport}.json")
+        if dt.now().hour < 6:
+            out_path = os.path.join(script_sub_dir, f"flights_{airport}_noapte.json")
+        else:
+            out_path = os.path.join(script_sub_dir, f"flights_{airport}_zi.json")
         with open(out_path, "w", encoding="utf-8") as f:
             json.dump(flights, f, ensure_ascii=False, indent=2)
         print(f"Saved {airport}: {len(flights)} flights -> {out_path}")
