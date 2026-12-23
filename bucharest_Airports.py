@@ -1,13 +1,15 @@
 import json
-import os
-import time
-from pathlib import Path
-from datetime import datetime as dt
 import locale
+import os
+import sys
+import time
+from datetime import datetime as dt
+from pathlib import Path
+
 from cloakbrowser import launch
 from dotenv import load_dotenv
 
-locale.setlocale(locale.LC_TIME, 'ro_RO.UTF-8')
+locale.setlocale(locale.LC_TIME, "ro_RO.UTF-8")
 
 load_dotenv()
 
@@ -16,6 +18,7 @@ if not license_key:
     raise ValueError("Missing CLOAK_LICENSE_KEY in .env file")
 
 airports = ["henri-coanda", "baneasa"]
+
 
 def goto_with_retry(page, url: str, retries: int = 3):
     for attempt in range(1, retries + 1):
@@ -27,6 +30,7 @@ def goto_with_retry(page, url: str, retries: int = 3):
             if attempt == retries:
                 raise
             time.sleep(5)
+
 
 proxy_url = os.getenv("PROXY_URL")
 browser = launch(
@@ -42,43 +46,61 @@ try:
     page = browser.new_page()
 
     # Warm up on the homepage so Cloudflare clears and sets cf_clearance
-    page.goto(
-        "https://bucharestairports.ro/",
-        wait_until="domcontentloaded",
-        timeout=60000,
-    )
-    time.sleep(8)
-    #print(f"Homepage title: {page.title()}")
+    print("Warming up on bucharestairports.ro...")
+    goto_with_retry(page, "https://bucharestairports.ro/")
 
+    cleared = False
+    for i in range(45):
+        title = page.title()
+        body_text = page.evaluate("() => document.body ? document.body.innerText : ''")
+        if (
+            "Performing security verification" not in body_text
+            and "Just a moment" not in title
+            and "Cloudflare" not in title
+        ):
+            cleared = True
+            print(f"Cloudflare cleared after {i}s — title: {title!r}")
+            break
+        time.sleep(1)
+
+    if not cleared:
+        print(f"[WARN] Cloudflare still showing after 45s — title: {page.title()!r}")
+
+    any_saved = False
     for airport in airports:
         url = f"https://bucharestairports.ro/wp-json/fds/v1/flights?airport={airport}&language=ro"
         print(f"Fetching {airport}...")
-        goto_with_retry(page, url)
-        # Wait up to 15s for the body to contain valid JSON
-        saved = False
-        raw_text = ""
-        for _ in range(15):
-            raw_text = page.evaluate("() => document.body.innerText")
-            try:
-                data = json.loads(raw_text)
-                today_date = dt.now().date()
-                if dt.now().hour < 6:
-                    filename = f"flights_{airport}_{today_date}_noapte.json"
-                else:
-                    filename = f"flights_{airport}_{today_date}_zi.json"
-                script_dir = os.path.dirname(os.path.abspath(__file__))
-                script_sub_dir = Path(os.path.join(script_dir,f'{today_date}'))
-                script_sub_dir.mkdir(parents=True,exist_ok=True)
-                out_path = os.path.join(script_sub_dir, filename)
-                with open(out_path, "w", encoding="utf-8") as f:
-                    json.dump(data, f, ensure_ascii=False, indent=2)
-                print(f"Saved {airport}: {len(data)} flights -> {out_path}")
-                saved = True
-                break
-            except json.JSONDecodeError:
-                time.sleep(1)
 
-        if not saved:
-            print(f"Failed {airport} (not JSON yet). Snippet:\n{raw_text[:300]}")
-finally:
-    browser.close()
+        raw_text = page.evaluate(
+            """
+            async (targetUrl) => {
+                const r = await fetch(targetUrl, { credentials: "include" });
+                return await r.text();
+            }
+            """,
+            url,
+        )
+
+        try:
+            data = json.loads(raw_text)
+            now = dt.now()
+            today_date = now.date()
+            suffix = "noapte" if now.hour < 6 else "zi"
+            filename = f"flights_{airport}_{today_date}_{suffix}.json"
+
+            out_dir = Path(__file__).resolve().parent / str(today_date)
+            out_dir.mkdir(parents=True, exist_ok=True)
+            out_path = out_dir / filename
+            out_path.write_text(
+                json.dumps(data, ensure_ascii=False, indent=2),
+                encoding="utf-8",
+            )
+            print(f"Saved {airport}: {len(data)} flights -> {out_path}")
+            any_saved = True
+        except json.JSONDecodeError:
+            print(
+                f"Failed {airport} (not JSON). Title: {page.title()!r}. "
+                f"Snippet:\n{raw_text[:300]}"
+            )
+
+    if not any
