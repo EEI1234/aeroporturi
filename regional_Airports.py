@@ -38,9 +38,7 @@ def _extract_items(data) -> list[dict]:
     return []
 
 
-def filter_06_to_06(
-    flights: list[dict], today_date, key: str = "scheduled"
-) -> list[dict]:
+def filter_06_to_06(flights: list[dict], today_date, key: str = "scheduled") -> list[dict]:
     """Keep only flights whose scheduled timestamp (in Europe/Bucharest) is in [today 06:00, tomorrow 06:00)."""
     start_dt = dt.combine(today_date, dtime(6, 0), tzinfo=RO_TZ)
     end_dt = start_dt + timedelta(days=1)
@@ -155,7 +153,6 @@ def parse_clj() -> list[dict]:
         print(f"Failed {airport}: no flights retrieved")
 
     return flights
-
 
 # BCM
 def parse_bcm() -> list[dict]:
@@ -274,14 +271,8 @@ def parse_cra() -> list[dict]:
         print("Failed craiova: no flights retrieved")
     return flights
 
-
 # GHV
-def get_flights(
-    today_rows_arrivals,
-    upcoming_rows_arrivals,
-    today_rows_departures,
-    upcoming_rows_departures,
-) -> list[dict]:
+def get_flights(today_rows_arrivals, upcoming_rows_arrivals, today_rows_departures, upcoming_rows_departures) -> list[dict]:
     data_all = []
     today_str = now_ro.date()
     sections = [
@@ -341,7 +332,6 @@ def get_flights(
             )
     return data_all
 
-
 def parse_ghv():
     url = "https://brasovaeroport.ro/en/"
     response = requests.get(url)
@@ -375,7 +365,6 @@ def parse_ghv():
     else:
         print("Failed GHV: no flights found")
     return data
-
 
 # BAY
 def parse_bay():
@@ -418,7 +407,6 @@ def parse_bay():
     else:
         print("Failed BAY: no flights found")
     return data
-
 
 # CND
 def parse_cnd():
@@ -476,7 +464,6 @@ def parse_cnd():
         print("Failed CND: no flights retrieved")
     return flights
 
-
 # SUJ
 def parse_suj():
     base_date = (
@@ -533,7 +520,6 @@ def parse_suj():
         print("Failed SUJ: no flights retrieved")
 
     return flights
-
 
 if __name__ == "__main__":
     parse_clj()
