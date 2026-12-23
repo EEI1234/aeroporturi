@@ -1,6 +1,7 @@
 import json
 import locale
 import os
+import random
 import sys
 import time
 from datetime import datetime as dt
@@ -17,6 +18,7 @@ license_key = os.getenv("CLOAK_LICENSE_KEY")
 if not license_key:
     raise ValueError("Missing CLOAK_LICENSE_KEY in .env file")
 
+proxy_url = os.getenv("PROXY_URL")
 airports = ["henri-coanda", "baneasa"]
 
 
@@ -31,8 +33,6 @@ def goto_with_retry(page, url: str, retries: int = 3):
                 raise
             time.sleep(5)
 
-
-import random
 
 def click_turnstile_if_present(page) -> bool:
     for frame in page.frames:
@@ -59,6 +59,7 @@ def click_turnstile_if_present(page) -> bool:
             except Exception as e:
                 print(f"[WARN] Turnstile click failed: {e}")
     return False
+
 
 browser = launch(
     license_key=license_key,
@@ -103,12 +104,12 @@ try:
             cleared = True
             print(f"Cloudflare cleared after {i}s — title: {title!r}")
             break
-    
-        # Wait 3s for the widget to render, then click it (and retry every 10s if needed)
-        if i >= 3 and (not clicked_once or i % 10 == 0):
+
+        # Wait 3s for the widget to render, then click it (and retry every 20s if needed)
+        if i >= 3 and (not clicked_once or i % 20 == 0):
             if click_turnstile_if_present(page):
                 clicked_once = True
-    
+
         time.sleep(1)
 
     if not cleared:
