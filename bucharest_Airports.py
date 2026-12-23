@@ -41,6 +41,10 @@ browser = launch(
     geoip=False,
     proxy=proxy_url if proxy_url else None,
 )
+# 1. Confirm proxy is loaded and check the actual exit IP the browser uses
+print(f"PROXY_URL loaded: {'yes' if proxy_url else 'NO (empty!)'}")
+goto_with_retry(page, "https://api.ipify.org?format=json")
+print(f"Browser exit IP: {page.evaluate('() => document.body.innerText').strip()}")
 
 try:
     page = browser.new_page()
@@ -64,6 +68,7 @@ try:
         time.sleep(1)
 
     if not cleared:
+        page.screenshot(path="cf_debug.png", full_page=True)
         print(f"[WARN] Cloudflare still showing after 45s — title: {page.title()!r}")
 
     any_saved = False
