@@ -32,25 +32,33 @@ def goto_with_retry(page, url: str, retries: int = 3):
             time.sleep(5)
 
 
+import random
+
 def click_turnstile_if_present(page) -> bool:
     for frame in page.frames:
         if "challenges.cloudflare.com" in frame.url:
             try:
+                # 1. Try clicking the checkbox input directly inside the iframe
+                cb = frame.locator('input[type="checkbox"]')
+                if cb.count() > 0:
+                    cb.first.click(timeout=3000)
+                    print("Clicked Turnstile input[type=checkbox] directly.")
+                    return True
+
+                # 2. Fallback: bounding-box click with slight offset jitter
                 frame_el = frame.frame_element()
                 box = frame_el.bounding_box()
                 if box and box["width"] > 0 and box["height"] > 0:
-                    # Checkbox sits ~28px from the left edge, vertically centered
-                    click_x = box["x"] + 28
-                    click_y = box["y"] + box["height"] / 2
+                    click_x = box["x"] + random.uniform(24, 34)
+                    click_y = box["y"] + box["height"] / 2 + random.uniform(-3, 3)
                     print(f"Clicking Turnstile checkbox at ({click_x:.1f}, {click_y:.1f})...")
-                    page.mouse.move(click_x, click_y, steps=12)
-                    time.sleep(0.3)
+                    page.mouse.move(click_x, click_y, steps=random.randint(10, 18))
+                    time.sleep(random.uniform(0.2, 0.5))
                     page.mouse.click(click_x, click_y)
                     return True
             except Exception as e:
                 print(f"[WARN] Turnstile click failed: {e}")
     return False
-
 
 proxy_url = os.getenv("PROXY_URL")
 browser = launch(
