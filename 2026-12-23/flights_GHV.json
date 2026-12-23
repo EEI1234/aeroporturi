@@ -1,0 +1,74 @@
+[
+  {
+    "flight": "W95399",
+    "airline": "W9",
+    "time": "13:20",
+    "date": "2026-12-23T13:20:00+02:00",
+    "direction": "arrivals",
+    "location": "LONDRA_LTN",
+    "details": "Landed"
+  },
+  {
+    "flight": "W43878",
+    "airline": "W4",
+    "time": "14:15",
+    "date": "2026-12-23T14:15:00+02:00",
+    "direction": "arrivals",
+    "location": "MADRID_MAD",
+    "details": "Landed"
+  },
+  {
+    "flight": "W62483",
+    "airline": "W6",
+    "time": "15:55",
+    "date": "2026-12-23T15:55:00+02:00",
+    "direction": "arrivals",
+    "location": "BUDAPESTA_BUD",
+    "details": "Delayed"
+  },
+  {
+    "flight": "W43874",
+    "airline": "W4",
+    "time": "21:10",
+    "date": "2026-12-23T21:10:00+02:00",
+    "direction": "arrivals",
+    "location": "DORTMUND_DTM",
+    "details": "Scheduled"
+  },
+  {
+    "flight": "W43877",
+    "airline": "W4",
+    "time": "06:00",
+    "date": "2026-12-23T06:00:00+02:00",
+    "direction": "departures",
+    "location": "MADRID_MAD",
+    "details": "Departed"
+  },
+  {
+    "flight": "W95400",
+    "airline": "W9",
+    "time": "13:55",
+    "date": "2026-12-23T13:55:00+02:00",
+    "direction": "departures",
+    "location": "LONDRA_LTN",
+    "details": "Departed"
+  },
+  {
+    "flight": "W43873",
+    "airline": "W4",
+    "time": "15:25",
+    "date": "2026-12-23T15:25:00+02:00",
+    "direction": "departures",
+    "location": "DORTMUND_DTM",
+    "details": "Scheduled"
+  },
+  {
+    "flight": "W62484",
+    "airline": "W6",
+    "time": "16:30",
+    "date": "2026-12-23T16:30:00+02:00",
+    "direction": "departures",
+    "location": "BUDAPESTA_BUD",
+    "details": "Delayed"
+  }
+]

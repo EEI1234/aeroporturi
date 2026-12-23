@@ -1,0 +1,34 @@
+[
+  {
+    "flight": "TK1067",
+    "direction": "arrivals",
+    "date": "2026-12-23",
+    "time": "20:30",
+    "city": "Istanbul",
+    "airline": "Turkish Airlines"
+  },
+  {
+    "flight": "W46081",
+    "direction": "arrivals",
+    "date": "2026-12-23",
+    "time": "19:55",
+    "city": "Roma",
+    "airline": "Wizz Air Malta"
+  },
+  {
+    "flight": "TK1068",
+    "direction": "departures",
+    "date": "2026-12-23",
+    "time": "21:30",
+    "city": "Istanbul",
+    "airline": "Turkish Airlines"
+  },
+  {
+    "flight": "W46082",
+    "direction": "departures",
+    "date": "2026-12-23",
+    "time": "23:55",
+    "city": "Roma",
+    "airline": "Wizz Air Malta"
+  }
+]
