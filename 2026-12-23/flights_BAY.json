@@ -1,0 +1,20 @@
+[
+  {
+    "direction": "arrival",
+    "date": "23.12.2026",
+    "time": "16:35",
+    "flight": "RO617",
+    "airline": "TAROM",
+    "location": "București OTP",
+    "details": "În timp"
+  },
+  {
+    "direction": "departure",
+    "date": "23.12.2026",
+    "time": "17:15",
+    "flight": "RO618",
+    "airline": "TAROM",
+    "location": "București OTP",
+    "details": "Check-in deschis"
+  }
+]
