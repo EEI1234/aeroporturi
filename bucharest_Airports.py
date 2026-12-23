@@ -17,6 +17,17 @@ if not license_key:
 
 airports = ["henri-coanda", "baneasa"]
 
+def goto_with_retry(page, url: str, retries: int = 3):
+    for attempt in range(1, retries + 1):
+        try:
+            page.goto(url, wait_until="domcontentloaded", timeout=60000)
+            return
+        except Exception as e:
+            print(f"[WARN] Attempt {attempt}/{retries} failed for {url}: {e}")
+            if attempt == retries:
+                raise
+            time.sleep(5)
+
 proxy_url = os.getenv("PROXY_URL")
 browser = launch(
     license_key=license_key,
@@ -42,8 +53,7 @@ try:
     for airport in airports:
         url = f"https://bucharestairports.ro/wp-json/fds/v1/flights?airport={airport}&language=ro"
         print(f"Fetching {airport}...")
-        page.goto(url, wait_until="networkidle", timeout=60000)
-
+        goto_with_retry(page, url)
         # Wait up to 15s for the body to contain valid JSON
         saved = False
         raw_text = ""
