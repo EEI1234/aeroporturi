@@ -15,32 +15,25 @@ except locale.Error:
     pass
 
 RO_TZ = ZoneInfo("Europe/Bucharest")
+now_ro = dt.now(RO_TZ)
+
+def write_JSON(data: list[dict], iata: str, suffix: str='') -> str:
+    script_dir = os.path.dirname(os.path.abspath(__file__))
+    script_sub_dir = Path(os.path.join(script_dir, f"{now_ro.date()}"))
+    script_sub_dir.mkdir(parents=True, exist_ok=True)
+    out_path = os.path.join(script_sub_dir, f"flights_{iata.upper()}{'_' + suffix if suffix else ''}.json")
+    with open(out_path, "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, indent=2)
+    return out_path
+    
 
 # zboruri de tip JSON
-HEADERS = {
-    "Accept": "application/json",
-    "Accept-Encoding": "gzip, deflate, br, zstd",
-    "Accept-Language": "en-GB,en;q=0.9",
-    "Connection": "keep-alive",
-    "DNT": "1",
-    "Referer": "https://www.airportcluj.ro/plecari/",
-    "Sec-Fetch-Dest": "empty",
-    "Sec-Fetch-Mode": "cors",
-    "Sec-Fetch-Site": "same-origin",
-    "Sec-GPC": "1",
-    "User-Agent": (
-        "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) "
-        "Gecko/20100101 Firefox/162.0"
-    ),
-}
-
 def _extract_items(data) -> list[dict]:
     if isinstance(data, list):
         return data
     if isinstance(data, dict):
         return data.get("flights") or data.get("data") or []
     return []
-
 
 def filter_06_to_06(flights: list[dict], today_date, key: str = "scheduled") -> list[dict]:
     """Keep only flights whose scheduled timestamp (in Europe/Bucharest) is in [today 06:00, tomorrow 06:00)."""
@@ -64,10 +57,26 @@ def filter_06_to_06(flights: list[dict], today_date, key: str = "scheduled") -> 
 
 # CLJ
 def parse_clj() -> list[dict]:
+    HEADERS = {
+    "Accept": "application/json",
+    "Accept-Encoding": "gzip, deflate, br, zstd",
+    "Accept-Language": "en-GB,en;q=0.9",
+    "Connection": "keep-alive",
+    "DNT": "1",
+    "Referer": "https://www.airportcluj.ro/plecari/",
+    "Sec-Fetch-Dest": "empty",
+    "Sec-Fetch-Mode": "cors",
+    "Sec-Fetch-Site": "same-origin",
+    "Sec-GPC": "1",
+    "User-Agent": (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) "
+        "Gecko/20100101 Firefox/162.0"
+    ),
+    }
     airport = "cluj"
     flight_types = ["arrival", "departure"]
 
-    now_ro = dt.now(RO_TZ)
+    #now_ro = dt.now(RO_TZ)
     base_date = now_ro.date() if now_ro.hour >= 6 else (now_ro.date() - timedelta(days=1))
     next_date = base_date + timedelta(days=1)
 
@@ -127,12 +136,7 @@ def parse_clj() -> list[dict]:
     if flights:
         flights = filter_06_to_06(flights, base_date)
         print(f"[DEBUG] Total flights after 06:00-06:00 filter: {len(flights)}")
-        script_dir = os.path.dirname(os.path.abspath(__file__))
-        script_sub_dir = Path(os.path.join(script_dir,f'{dt.now().date()}'))
-        script_sub_dir.mkdir(parents=True,exist_ok=True)
-        out_path = os.path.join(script_sub_dir, f"flights_{airport}.json")
-        with open(out_path, "w", encoding="utf-8") as f:
-            json.dump(flights, f, ensure_ascii=False, indent=2)
+        out_path = write_JSON(flights, "clj", "noapte") if now_ro.hour < 6 else write_JSON(flights,"clj","zi")
         print(f"Saved {airport}: {len(flights)} flights -> {out_path}")
     else:
         print(f"Failed {airport}: no flights retrieved")
@@ -140,25 +144,24 @@ def parse_clj() -> list[dict]:
     return flights
 
 # BCM
-ZBOR24_HEADERS = {
-    "Accept": "application/json, text/plain, */*",
-    "Accept-Language": "en-GB,en;q=0.9",
-    "DNT": "1",
-    "Origin": "https://www.bacauairport.ro",
-    "Referer": "https://www.bacauairport.ro/",
-    "Sec-Fetch-Dest": "empty",
-    "Sec-Fetch-Mode": "cors",
-    "Sec-Fetch-Site": "cross-site",
-    "Sec-GPC": "1",
-    "User-Agent": (
-        "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) "
-        "Gecko/20100101 Firefox/162.0"
-    ),
-}
-
 def parse_bcm() -> list[dict]:
+    ZBOR24_HEADERS = {
+        "Accept": "application/json, text/plain, */*",
+        "Accept-Language": "en-GB,en;q=0.9",
+        "DNT": "1",
+        "Origin": "https://www.bacauairport.ro",
+        "Referer": "https://www.bacauairport.ro/",
+        "Sec-Fetch-Dest": "empty",
+        "Sec-Fetch-Mode": "cors",
+        "Sec-Fetch-Site": "cross-site",
+        "Sec-GPC": "1",
+        "User-Agent": (
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) "
+            "Gecko/20100101 Firefox/162.0"
+        ),
+    }
     flight_types = ["arrivals", "departures"]
-    now_ro = dt.now(RO_TZ)
+    #now_ro = dt.now(RO_TZ)
     base_date = now_ro.date() if now_ro.hour >= 6 else (now_ro.date() - timedelta(days=1))
     
     flights: list[dict] = []
@@ -178,12 +181,7 @@ def parse_bcm() -> list[dict]:
     if flights:
         flights = filter_06_to_06(flights, base_date,key="scheduledAt")
         print(f"[DEBUG] Total flights after 06:00-06:00 filter: {len(flights)}")
-        script_dir = os.path.dirname(os.path.abspath(__file__))
-        script_sub_dir = Path(os.path.join(script_dir,f'{now_ro.date()}'))
-        script_sub_dir.mkdir(parents=True,exist_ok=True)
-        out_path = os.path.join(script_sub_dir, f"flights_BCM.json")
-        with open(out_path, "w", encoding="utf-8") as f:
-            json.dump(flights, f, ensure_ascii=False, indent=2)
+        out_path = write_JSON(flights,"bcm")
         print(f"Saved BCM: {len(flights)} flights -> {out_path}")
     else:
         print(f"Failed BCM: no flights retrieved")
@@ -205,31 +203,141 @@ def parse_fids_flightradar(iata: str, origin: str) -> list[dict]:
         ),
     }
     flights = []
+    proxy_url = os.getenv("PROXY_URL", "").strip() or None
+    proxies = {"http": proxy_url, "https": proxy_url} if proxy_url else None
     for direction in ['arrivals', 'departures']:
         url = f"https://fids.flightradar.live/api/schedules/{direction}/{iata.upper()}"
-        r = requests.get(url, headers=headers, timeout=25)
+        r = requests.get(url, headers=headers, proxies=proxies, timeout=25)
         r.raise_for_status()
         data = r.json()
         items = data if isinstance(data, list) else (data.get("data") or data.get("flights") or [])
         flights.extend(items)
     return flights
 
-def parse_cra()->list[dict]:
+def save_and_merge_cra(new_flights: list[dict], output_path: Path):
+    existing = {}
+    if output_path.exists():
+        try:
+            for f in json.loads(output_path.read_text(encoding="utf-8")):
+                key = (f.get("flight_iata"), f.get("dep_time_ts") or f.get("arr_time_ts"))
+                existing[key] = f
+        except (json.JSONDecodeError, OSError):
+            pass
+
+    for f in new_flights:
+        key = (f.get("flight_iata"), f.get("dep_time_ts") or f.get("arr_time_ts"))
+        existing[key] = f  # updates existing flight status with the freshest data
+
+    merged = sorted(
+        existing.values(),
+        key=lambda x: x.get("dep_time_ts") or x.get("arr_time_ts") or 0
+    )
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    output_path.write_text(json.dumps(merged, indent=2, ensure_ascii=False), encoding="utf-8")
+    
+def parse_cra() -> list[dict]:
     flights = parse_fids_flightradar("CRA", "https://aeroportcraiova.ro")
     if flights:
-        script_dir = os.path.dirname(os.path.abspath(__file__))
-        script_sub_dir = Path(os.path.join(script_dir,f'{dt.now().date()}'))
-        script_sub_dir.mkdir(parents=True,exist_ok=True)
-        out_path = os.path.join(script_sub_dir, f"flights_craiova.json")
-        with open(out_path, "w", encoding="utf-8") as f:
-            json.dump(flights, f, ensure_ascii=False, indent=2)
-        print(f"Saved craiova: {len(flights)} flights -> {out_path}")
+        script_dir = Path(__file__).resolve().parent
+        script_sub_dir = script_dir / str(now_ro.date())
+        out_path = script_sub_dir / "flights_craiova.json"
+        save_and_merge_cra(flights, out_path)
+        print(f"Saved craiova: {len(flights)} fetched (merged) -> {out_path}")
     else:
-        print(f"Failed craiova: no flights retrieved")
+        print("Failed craiova: no flights retrieved")
     return flights
 
+# GHV
+def get_flights(today_rows_arrivals, upcoming_rows_arrivals,today_rows_departures,upcoming_rows_departures) -> list[dict]:
+        data_all = []
+        today_str = dt.now(RO_TZ).date()
+        sections = [
+            (today_rows_arrivals, "arrivals"),
+            (upcoming_rows_arrivals, "arrivals"),
+            (today_rows_departures, "departures"),
+            (upcoming_rows_departures, "departures"),
+        ]
+        for section, direction in sections:
+            for tr in section:
+                cols = tr.find_all("td")
+                if len(cols) < 4:
+                    continue
+        
+                # 1. Time & ISO datetime (parsed with Romania timezone)
+                time_tag = cols[0].find("time")
+                scheduled_at = time_tag.get("datetime", "") if time_tag else ""
+                if not scheduled_at:
+                    continue
 
-# zboruri de tip html
+                flight_dt = dt.fromisoformat(scheduled_at).astimezone(RO_TZ)
+                flight_date = flight_dt.date()
+                time_str = flight_dt.strftime("%H:%M")  # mereu ora locală RO
+        
+                # 2. Flight number
+                flight_no = cols[1].get_text(strip=True)                          # "W46165"
+        
+                # 3. City & Airport code (two separate <span> tags)
+                spans = cols[2].find_all("span")
+                city = spans[0].get_text(strip=True) if len(spans) > 0 else ""    # "ROMA"
+                iata = spans[1].get_text(strip=True).strip("()") if len(spans) > 1 else ""  # "FCO"
+        
+                # 4. Airline (from <span> or <img> alt if the span is hidden/empty)
+                airline_span = cols[3].find("span")
+                airline = airline_span.get_text(strip=True) if airline_span else ""
+                if not airline:
+                    img = cols[3].find("img")
+                    airline = str(img.get("alt", "")).strip() if img else ""
+                    
+                # 5. Details (from <span> or <img> alt if the span is hidden/empty)
+                details_span = cols[4].find("span")
+                details = details_span.get_text(strip=True) if details_span else ""
+                
+                if today_str < flight_date:
+                    if time_str < "06:00":
+                        data_all.append({
+                            "flight": flight_no,
+                            "airline": airline,
+                            "time": time_str,
+                            "date": scheduled_at,
+                            "direction": direction,
+                            "location": ("_").join((city, iata)),
+                            "details": details,
+                        })
+                else:
+                    data_all.append({
+                            "flight": flight_no,
+                            "airline": airline,
+                            "time": time_str,
+                            "date": scheduled_at,
+                            "direction": direction,
+                            "location": ("_").join((city, iata)),
+                            "details": details,
+                        })
+        return data_all
+
+def parse_ghv():
+    data = []
+    url = f"https://brasovaeroport.ro/en/"
+    response = requests.get(url)
+    response.raise_for_status()
+    soup = BeautifulSoup(response.content, 'html.parser')            
+    # Arrivals today + tomorrow
+    today_rows_arrivals = soup.select('tbody[data-flight-tbody="arrivals-today"] tr')
+    upcoming_rows_arrivals = soup.select('tbody[data-flight-tbody="arrivals-upcoming"] tr')
+    
+    # Departures today + tomorrow
+    today_rows_departures = soup.select('tbody[data-flight-tbody="departures-today"] tr')
+    upcoming_rows_departures = soup.select('tbody[data-flight-tbody="departures-upcoming"] tr')
+    
+    data = get_flights(today_rows_arrivals, upcoming_rows_arrivals,today_rows_departures,upcoming_rows_departures)
+    
+    if data:
+        out_path = write_JSON(data,"bcm")
+        print(f"Saved GHV: {len(data)} flights -> {out_path}")
+    else:
+        print("Failed GHV: no flights found")
+    return data
+
 # BAY
 def parse_bay():
     data = []
@@ -272,20 +380,71 @@ def parse_bay():
                                         "details": get_text("ewf-flight-details"),
                                     })
     if data:
-        script_dir = os.path.dirname(os.path.abspath(__file__))
-        script_sub_dir = Path(os.path.join(script_dir,f'{dt.now().date()}'))
-        script_sub_dir.mkdir(parents=True,exist_ok=True)
-        out_path = os.path.join(script_sub_dir, "flights_bay.json")
-        with open(out_path, "w", encoding="utf-8") as f:
-            json.dump(data, f, ensure_ascii=False, indent=2)
+        out_path = write_JSON(data,"bay")
         print(f"Saved BAY: {len(data)} flights -> {out_path}")
     else:
         print("Failed BAY: no flights found")
     return data
 
+# CND
+def parse_cnd():
+    flights: list[dict] = []
+    base_date = now_ro.date()
+    LUNI = {
+        "Jan": 1, "Feb": 2, "Mar": 3, "Apr": 4, "May": 5, "Jun": 6,
+        "Jul": 7, "Aug": 8, "Sep": 9, "Oct": 10, "Nov": 11, "Dec": 12
+    }
+    for direction in ['arrivals','departures']:
+        url = f"https://www.mk-airport.ro/en/{direction}"
+        response = requests.get(url)
+        response.raise_for_status()
+        soup = BeautifulSoup(response.content, 'html.parser')
+        rows = soup.select("table.flights-data tbody tr")
+        for tr in rows:
+            cols = tr.find_all("td")
+            if len(cols) < 7:
+                continue
+            
+            # data
+            date_tag = cols[0].get_text(strip=True)
+            zi, luna, an = date_tag.split()
+            date_iso = dt(int(an), LUNI[luna], int(zi)).date().isoformat()
+            
+            # ora
+            time_str = cols[4].get_text(strip=True)
+            
+            # oras
+            city = cols[1].get_text(strip=True)
+            
+            # operator aerian
+            airline = cols[2].get_text(strip=True)
+            
+            #flight number
+            flight_number = cols[3].get_text(strip=True)
+            if direction == 'arrivals':
+                flight_number_arrival = flight_number[:-2]
+            else:
+                flight_number_departure = flight_number[:-3] + flight_number[-1:]
+                
+            if now_ro.date().isoformat() == date_iso:
+                flights.append({
+                    "flight": flight_number_arrival if direction == 'arrivals' else flight_number_departure,
+                    "direction": direction,
+                    "date": date_iso,
+                    "time": time_str,
+                    "city": city,
+                    "airline": airline,
+                })    
+    if flights:
+        out_path = write_JSON(flights,"cnd")
+        print(f"Saved CND: {len(flights)} flights -> {out_path}")
+    else:
+        print("Failed CND: no flights retrieved")
+    return flights
+
 # SUJ
 def parse_suj():
-    now_ro = dt.now(RO_TZ)
+    #now_ro = dt.now(RO_TZ)
     base_date = now_ro.date() if now_ro.hour >= 6 else (now_ro.date() - timedelta(days=1))
 
     url = "https://www.aeroportulsatumare.ro/sosiri-si-plecari.html"
@@ -316,10 +475,10 @@ def parse_suj():
                 hour=hour, minute=minute, tzinfo=RO_TZ
             )
             scheduled_at = local_dt.isoformat()
-
+        
         flights.append({
-            "flight": "W93650" if "Sosire" in direction_raw else "W93649",
-            "direction": "arrivals" if "Sosire" in direction_raw else "departures",
+            "flight": "W93650" if "sosire" in direction_raw else "W93649",
+            "direction": "arrivals" if "sosire" in direction_raw else "departures",
             "date": date_iso,
             "time": time_str,
             "scheduledAt": scheduled_at,
@@ -330,12 +489,7 @@ def parse_suj():
     if flights:
         flights = filter_06_to_06(flights, base_date, key="scheduledAt")
         print(f"[DEBUG] Total SUJ flights after 06:00-06:00 filter: {len(flights)}")
-        script_dir = os.path.dirname(os.path.abspath(__file__))
-        script_sub_dir = Path(os.path.join(script_dir, f"{now_ro.date()}"))
-        script_sub_dir.mkdir(parents=True, exist_ok=True)
-        out_path = os.path.join(script_sub_dir, "flights_SUJ.json")
-        with open(out_path, "w", encoding="utf-8") as f:
-            json.dump(flights, f, ensure_ascii=False, indent=2)
+        out_path = write_JSON(flights,"suj")
         print(f"Saved SUJ: {len(flights)} flights -> {out_path}")
     else:
         print("Failed SUJ: no flights retrieved")
@@ -343,9 +497,10 @@ def parse_suj():
     return flights
         
 if __name__ == "__main__":
-    #parse_clj()
-    #parse_cra()
-    #parse_bay()
-    #parse_bcm()
-    #parse_suj()
-    pass
+    parse_clj()
+    parse_cra()
+    parse_bay()
+    parse_bcm()
+    parse_suj()
+    parse_ghv()
+    parse_cnd()

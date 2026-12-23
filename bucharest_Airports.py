@@ -1,75 +1,100 @@
+import html
 import json
 import os
-import time
-from pathlib import Path
+import re
+import sys
 from datetime import datetime as dt
-import locale
-from cloakbrowser import launch
-from dotenv import load_dotenv
+from pathlib import Path
+from urllib.parse import urlparse
 
-locale.setlocale(locale.LC_TIME, 'ro_RO.UTF-8')
+import requests
+from dotenv import load_dotenv
 
 load_dotenv()
 
-license_key = os.getenv("CLOAK_LICENSE_KEY")
-if not license_key:
-    raise ValueError("Missing CLOAK_LICENSE_KEY in .env file")
-
+BYPARR_URL = os.getenv("BYPARR_URL", "http://127.0.0.1:8191/v1")
+PROXY_URL = os.getenv("PROXY_URL")
 airports = ["henri-coanda", "baneasa"]
 
-browser = launch(
-    license_key=license_key,
-    headless=False,
-    humanize=True,
-    human_preset="careful",
-    geoip=True,
-)
 
-try:
-    page = browser.new_page()
+def build_proxy_headers(proxy_url: str | None) -> dict[str, str]:
+    if not proxy_url:
+        return {}
+    parsed = urlparse(proxy_url)
+    server = f"{parsed.scheme}://{parsed.hostname}:{parsed.port}"
+    headers = {"X-Proxy-Server": server}
+    if parsed.username:
+        headers["X-Proxy-Username"] = parsed.username
+    if parsed.password:
+        headers["X-Proxy-Password"] = parsed.password
+    return headers
 
-    # Warm up on the homepage so Cloudflare clears and sets cf_clearance
-    page.goto(
-        "https://bucharestairports.ro/",
-        wait_until="domcontentloaded",
-        timeout=60000,
-    )
-    time.sleep(8)
-    #print(f"Homepage title: {page.title()}")
 
-    for airport in airports:
-        url = f"https://bucharestairports.ro/wp-json/fds/v1/flights?airport={airport}&language=ro"
-        print(f"Fetching {airport}...")
-        page.goto(url, wait_until="networkidle", timeout=60000)
+def extract_json_text(response_html: str) -> str:
+    # Browsers often wrap raw JSON responses in <pre>...</pre>
+    m = re.search(r"<pre[^>]*>(.*?)</pre>", response_html, re.DOTALL | re.IGNORECASE)
+    if m:
+        return html.unescape(m.group(1)).strip()
+    return response_html.strip()
 
-        # Wait up to 15s for the body to contain valid JSON
-        saved = False
-        raw_text = ""
-        for _ in range(15):
-            raw_text = page.evaluate("() => document.body.innerText")
-            try:
-                data = json.loads(raw_text)
-                today_date = dt.now().date()
-                if airport == 'henri-coanda' or airport == 'baneasa':
-                    if dt.now().hour < 6:
-                        filename = f"flights_{airport}_{today_date}_noapte.json"
-                    else:
-                        filename = f"flights_{airport}_{today_date}_zi.json"
-                else:
-                    filename = f"flights_{airport}_{today_date}.json"
-                script_dir = os.path.dirname(os.path.abspath(__file__))
-                script_sub_dir = Path(os.path.join(script_dir,f'{today_date}'))
-                script_sub_dir.mkdir(parents=True,exist_ok=True)
-                out_path = os.path.join(script_sub_dir, filename)
-                with open(out_path, "w", encoding="utf-8") as f:
-                    json.dump(data, f, ensure_ascii=False, indent=2)
-                print(f"Saved {airport}: {len(data)} flights -> {out_path}")
-                saved = True
-                break
-            except json.JSONDecodeError:
-                time.sleep(1)
 
-        if not saved:
-            print(f"Failed {airport} (not JSON yet). Snippet:\n{raw_text[:300]}")
-finally:
-    browser.close()
+def wait_for_byparr(base_url: str, timeout_s: int = 60):
+    health_url = base_url.rsplit("/v1", 1)[0] + "/health"
+    for _ in range(timeout_s):
+        try:
+            if requests.get(health_url, timeout=5).status_code == 200:
+                print("Byparr is ready.")
+                return
+        except requests.RequestException:
+            pass
+    print("[WARN] Byparr /health check did not respond in time; continuing anyway.")
+
+
+wait_for_byparr(BYPARR_URL)
+headers = {"Content-Type": "application/json", **build_proxy_headers(PROXY_URL)}
+
+now = dt.now()
+today_date = now.date()
+suffix = "noapte" if now.hour < 6 else "zi"
+out_dir = Path(__file__).resolve().parent / str(today_date)
+out_dir.mkdir(parents=True, exist_ok=True)
+
+any_saved = False
+for airport in airports:
+    target_url = f"https://bucharestairports.ro/wp-json/fds/v1/flights?airport={airport}&language=ro"
+    print(f"Fetching {airport} via Byparr (proxy={'yes' if PROXY_URL else 'NO'})...")
+
+    try:
+        resp = requests.post(
+            BYPARR_URL,
+            headers=headers,
+            json={
+                "cmd": "request.get",
+                "url": target_url,
+                "maxTimeout": 90000,
+            },
+            timeout=120,
+        )
+        resp.raise_for_status()
+        payload = resp.json()
+    except Exception as e:
+        print(f"Failed {airport} (Byparr request error): {e}")
+        continue
+
+    raw_html = payload.get("solution", {}).get("response", "")
+    raw_text = extract_json_text(raw_html)
+
+    try:
+        data = json.loads(raw_text)
+        out_path = out_dir / f"flights_{airport}_{today_date}_{suffix}.json"
+        out_path.write_text(
+            json.dumps(data, ensure_ascii=False, indent=2),
+            encoding="utf-8",
+        )
+        print(f"Saved {airport}: {len(data)} flights -> {out_path}")
+        any_saved = True
+    except json.JSONDecodeError:
+        print(f"Failed {airport} (not JSON). Snippet:\n{raw_text[:300]}")
+
+if not any_saved:
+    sys.exit(1)

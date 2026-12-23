@@ -1,0 +1,116 @@
+name: Airport Flight Scrapers
+
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: 'Which scrapers to run'
+        required: false
+        default: 'auto' # auto | cra_only
+
+permissions:
+  contents: write
+
+jobs:
+  run-scrapers:
+    runs-on: ubuntu-latest
+
+    services:
+      byparr:
+        image: ghcr.io/thephaseless/byparr:latest
+        ports:
+          - 8191:8191
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install requests python-dotenv beautifulsoup4 curl_cffi
+
+      - name: Run bucharest_Airports.py (via Byparr)
+        if: inputs.target != 'cra_only'
+        continue-on-error: true
+        env:
+          PROXY_URL: ${{ secrets.PROXY_URL }}
+          BYPARR_URL: http://127.0.0.1:8191/v1
+          TZ: Europe/Bucharest
+        run: python bucharest_Airports.py
+
+      - name: Run Cluj airport (every full run)
+        if: inputs.target != 'cra_only'
+        env:
+          PROXY_URL: ${{ secrets.PROXY_URL }}
+          TZ: Europe/Bucharest
+        run: |
+          python -c "import regional_Airports as r; r.parse_clj()"
+
+      - name: Run Craiova airport (morning + cra_only refreshes)
+        env:
+          PROXY_URL: ${{ secrets.PROXY_URL }}
+          TZ: Europe/Bucharest
+        run: |
+          HOUR=$(date +%-H)
+          if [ "${{ inputs.target }}" = "cra_only" ] || [ "$HOUR" -ge 5 ]; then
+            echo "Scraping CRA..."
+            python -c "import regional_Airports as r; r.parse_cra()"
+          else
+            echo "Night run ($HOUR:00 Bucharest) — skipping CRA."
+          fi
+
+      - name: Run other regional airports (morning full run only)
+        if: inputs.target != 'cra_only'
+        env:
+          PROXY_URL: ${{ secrets.PROXY_URL }}
+          TZ: Europe/Bucharest
+        run: |
+          HOUR=$(date +%-H)
+          if [ "$HOUR" -ge 5 ]; then
+            echo "Morning run ($HOUR:00 Bucharest) — scraping BCM, BAY, SUJ..."
+            python -c "import regional_Airports as r; r.parse_bcm(); r.parse_bay(); r.parse_suj()"
+          else
+            echo "Night run ($HOUR:00 Bucharest) — skipping other regional airports."
+          fi
+
+      - name: Delete date folders older than 7 days
+        if: inputs.target != 'cra_only'
+        env:
+          TZ: Europe/Bucharest
+        run: |
+          CUTOFF=$(date -d "7 days ago" +%Y-%m-%d)
+          echo "Deleting folders older than $CUTOFF..."
+          for dir in [0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]; do
+            [ -d "$dir" ] || continue
+            if [[ "$dir" < "$CUTOFF" ]]; then
+              echo "Removing old folder: $dir"
+              git rm -rf --ignore-unmatch "$dir"
+              rm -rf "$dir"
+            fi
+          done
+
+      - name: Commit and push scraped JSON files
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- [0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]/
+          if git diff --staged --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "chore: update airport flights & prune old data ($(date +'%Y-%m-%d %H:%M %Z'))"
+            git push
+          fi
+
+      - name: Upload scraped JSON files
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: airport-flights-${{ github.run_id }}
+          path: "**/flights_*.json"
+          retention-days: 7
