@@ -32,6 +32,26 @@ def goto_with_retry(page, url: str, retries: int = 3):
             time.sleep(5)
 
 
+def click_turnstile_if_present(page) -> bool:
+    for frame in page.frames:
+        if "challenges.cloudflare.com" in frame.url:
+            try:
+                frame_el = frame.frame_element()
+                box = frame_el.bounding_box()
+                if box and box["width"] > 0 and box["height"] > 0:
+                    # Checkbox sits ~28px from the left edge, vertically centered
+                    click_x = box["x"] + 28
+                    click_y = box["y"] + box["height"] / 2
+                    print(f"Clicking Turnstile checkbox at ({click_x:.1f}, {click_y:.1f})...")
+                    page.mouse.move(click_x, click_y, steps=12)
+                    time.sleep(0.3)
+                    page.mouse.click(click_x, click_y)
+                    return True
+            except Exception as e:
+                print(f"[WARN] Turnstile click failed: {e}")
+    return False
+
+
 proxy_url = os.getenv("PROXY_URL")
 browser = launch(
     license_key=license_key,
@@ -44,15 +64,18 @@ browser = launch(
 
 try:
     page = browser.new_page()
-    # 1. Confirm proxy is loaded and check the actual exit IP the browser uses
+
+    # Check the actual exit IP the browser uses
     print(f"PROXY_URL loaded: {'yes' if proxy_url else 'NO (empty!)'}")
     goto_with_retry(page, "https://api.ipify.org?format=json")
     print(f"Browser exit IP: {page.evaluate('() => document.body.innerText').strip()}")
+
     # Warm up on the homepage so Cloudflare clears and sets cf_clearance
     print("Warming up on bucharestairports.ro...")
     goto_with_retry(page, "https://bucharestairports.ro/")
 
     cleared = False
+    clicked_once = False
     for i in range(45):
         title = page.title()
         body_text = page.evaluate("() => document.body ? document.body.innerText : ''")
@@ -64,6 +87,12 @@ try:
             cleared = True
             print(f"Cloudflare cleared after {i}s — title: {title!r}")
             break
+
+        # Wait 3s for the widget to render, then click it (and retry every 10s if needed)
+        if i >= 3 and (not clicked_once or i % 10 == 0):
+            if click_turnstile_if_present(page):
+                clicked_once = True
+
         time.sleep(1)
 
     if not cleared:
