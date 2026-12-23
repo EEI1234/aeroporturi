@@ -103,4 +103,7 @@ try:
                 f"Snippet:\n{raw_text[:300]}"
             )
 
-    if not any
+    if not any_saved:
+        sys.exit(1)
+finally:
+    browser.close()
