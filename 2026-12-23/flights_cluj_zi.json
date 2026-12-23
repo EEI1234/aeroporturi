@@ -144,10 +144,10 @@
     "estimated": "2026-12-23T09:15:10Z",
     "actual": "",
     "status_code": "EST",
-    "status": "Estimat 11:15",
+    "status": "Estimat 11:00",
     "gate": "",
     "baggage_claim": [],
-    "status_api": ""
+    "status_api": "EST. 11:00"
   },
   {
     "id": "ah1bktqbvmeg8vj2",
