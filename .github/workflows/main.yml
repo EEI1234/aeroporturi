@@ -92,5 +92,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: airport-flights-${{ github.run_id }}
-          path: "**/flights_*.json"
+          path: |
+            **/flights_*.json
+            cf_debug.png
           retention-days: 7
