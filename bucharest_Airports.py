@@ -60,18 +60,21 @@ def click_turnstile_if_present(page) -> bool:
                 print(f"[WARN] Turnstile click failed: {e}")
     return False
 
-proxy_url = os.getenv("PROXY_URL")
 browser = launch(
     license_key=license_key,
     headless=False,
     humanize=True,
     human_preset="careful",
-    geoip=True,
+    geoip=False,
     proxy=proxy_url if proxy_url else None,
+)
+context = browser.new_context(
+    locale="ro-RO",
+    timezone_id="Europe/Bucharest",
 )
 
 try:
-    page = browser.new_page()
+    page = context.new_page()
 
     # Check the actual exit IP the browser uses
     print(f"PROXY_URL loaded: {'yes' if proxy_url else 'NO (empty!)'}")
