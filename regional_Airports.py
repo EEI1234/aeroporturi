@@ -514,8 +514,11 @@ def parse_suj():
     if flights:
         flights = filter_06_to_06(flights, base_date, key="scheduledAt")
         print(f"[DEBUG] Total SUJ flights after 06:00-06:00 filter: {len(flights)}")
-        out_path = write_JSON(flights, "suj")
-        print(f"Saved SUJ: {len(flights)} flights -> {out_path}")
+        if len(flights) == 0:
+            print("SUJ: no flights retrieved")
+        else:
+            out_path = write_JSON(flights, "suj")
+            print(f"Saved SUJ: {len(flights)} flights -> {out_path}")
     else:
         print("Failed SUJ: no flights retrieved")
 
