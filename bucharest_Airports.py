@@ -38,7 +38,7 @@ browser = launch(
     headless=False,
     humanize=True,
     human_preset="careful",
-    geoip=False,
+    geoip=True,
     proxy=proxy_url if proxy_url else None,
 )
 
