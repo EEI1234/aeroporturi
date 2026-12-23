@@ -1,7 +1,12 @@
 name: Airport Flight Scrapers
 
 on:
-  workflow_dispatch:      # Triggered automatically via Termux cron (00:05 and 06:00 Bucharest time) or manually
+  workflow_dispatch:
+    inputs:
+      target:
+        description: 'Which scrapers to run'
+        required: false
+        default: 'auto' # auto | cra_only
 
 permissions:
   contents: write         # Needed to commit and push scraped JSON files back to the repo
@@ -19,48 +24,72 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Generate Romanian locale (ro_RO.UTF-8)
+      - name: Generate Romanian locale & install fonts
+        if: inputs.target != 'cra_only'
         run: |
           sudo apt-get update
-          sudo apt-get install -y locales xvfb
+          sudo apt-get install -y locales xvfb fonts-liberation fonts-dejavu-core
           sudo locale-gen ro_RO.UTF-8
           sudo update-locale LANG=ro_RO.UTF-8
 
       - name: Install Python dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install cloakbrowser python-dotenv requests beautifulsoup4 curl_cffi
+          if [ "${{ inputs.target }}" = "cra_only" ]; then
+            pip install requests python-dotenv
+          else
+            pip install "cloakbrowser[geoip]" python-dotenv requests beautifulsoup4 curl_cffi
+          fi
 
       - name: Run bucharest_Airports.py
+        if: inputs.target != 'cra_only'
+        continue-on-error: true   # Let regional airports still run & commit if CF blocks Bucharest
         env:
           CLOAK_LICENSE_KEY: ${{ secrets.CLOAK_LICENSE_KEY }}
           PROXY_URL: ${{ secrets.PROXY_URL }}
+          CLOAKBROWSER_SUPPRESS_FONT_WARNING: "1"
           TZ: Europe/Bucharest
         run: |
           # headless=False in cloakbrowser requires a virtual display (xvfb) on Linux runners
           xvfb-run --auto-servernum python bucharest_Airports.py
 
-      - name: Run Cluj airport (every run)
+      - name: Run Cluj airport (every full run)
+        if: inputs.target != 'cra_only'
         env:
           PROXY_URL: ${{ secrets.PROXY_URL }}
           TZ: Europe/Bucharest
         run: |
           python -c "import regional_Airports as r; r.parse_clj()"
 
-      - name: Run other regional airports (morning run only)
+      - name: Run Craiova airport (morning + cra_only refreshes)
+        env:
+          PROXY_URL: ${{ secrets.PROXY_URL }}
+          TZ: Europe/Bucharest
+        run: |
+          HOUR=$(date +%-H)
+          if [ "${{ inputs.target }}" = "cra_only" ] || [ "$HOUR" -ge 5 ]; then
+            echo "Scraping CRA..."
+            python -c "import regional_Airports as r; r.parse_cra()"
+          else
+            echo "Night run ($HOUR:00 Bucharest) — skipping CRA."
+          fi
+
+      - name: Run other regional airports (morning full run only)
+        if: inputs.target != 'cra_only'
         env:
           PROXY_URL: ${{ secrets.PROXY_URL }}
           TZ: Europe/Bucharest
         run: |
           HOUR=$(date +%-H)
           if [ "$HOUR" -ge 5 ]; then
-            echo "Morning run ($HOUR:00 Bucharest) — scraping CRA, BCM, BAY, SUJ..."
-            python -c "import regional_Airports as r; r.parse_cra(); r.parse_bcm(); r.parse_bay(); r.parse_suj()"
+            echo "Morning run ($HOUR:00 Bucharest) — scraping BCM, BAY, SUJ..."
+            python -c "import regional_Airports as r; r.parse_bcm(); r.parse_bay(); r.parse_suj()"
           else
             echo "Night run ($HOUR:00 Bucharest) — skipping other regional airports."
           fi
 
       - name: Delete date folders older than 7 days
+        if: inputs.target != 'cra_only'
         env:
           TZ: Europe/Bucharest
         run: |
