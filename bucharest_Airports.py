@@ -79,20 +79,25 @@ try:
     for i in range(45):
         title = page.title()
         body_text = page.evaluate("() => document.body ? document.body.innerText : ''")
-        if (
-            "Performing security verification" not in body_text
-            and "Just a moment" not in title
-            and "Cloudflare" not in title
-        ):
+        cf_frame_present = any("challenges.cloudflare.com" in f.url for f in page.frames)
+        still_challenging = (
+            cf_frame_present
+            or "Just a moment" in title
+            or "Doar un moment" in title
+            or "Cloudflare" in title
+            or "Performing security verification" in body_text
+            or "Verificare de securitate" in body_text
+        )
+        if not still_challenging:
             cleared = True
             print(f"Cloudflare cleared after {i}s — title: {title!r}")
             break
-
+    
         # Wait 3s for the widget to render, then click it (and retry every 10s if needed)
         if i >= 3 and (not clicked_once or i % 10 == 0):
             if click_turnstile_if_present(page):
                 clicked_once = True
-
+    
         time.sleep(1)
 
     if not cleared:
