@@ -73,8 +73,8 @@ jobs:
         run: |
           HOUR=$(date +%-H)
           if [ "$HOUR" -ge 5 ]; then
-            echo "Morning run ($HOUR:00 Bucharest) — scraping BCM, BAY, SUJ..."
-            python -c "import regional_Airports as r; r.parse_bcm(); r.parse_bay(); r.parse_suj()"
+            echo "Morning run ($HOUR:00 Bucharest) — scraping BCM, BAY, SUJ, GHV, CND..."
+            python -c "import regional_Airports as r; r.parse_bcm(); r.parse_bay(); r.parse_suj(); r.parse_ghv(); r.parse_cnd()"
           else
             echo "Night run ($HOUR:00 Bucharest) — skipping other regional airports."
           fi
