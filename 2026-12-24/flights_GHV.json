@@ -1,0 +1,74 @@
+[
+  {
+    "flight": "W43872",
+    "airline": "W4",
+    "time": "11:05",
+    "date": "2026-12-24T11:05:00+02:00",
+    "direction": "arrivals",
+    "location": "MEMMINGEN_FMM",
+    "details": "Scheduled"
+  },
+  {
+    "flight": "W95399",
+    "airline": "W9",
+    "time": "14:00",
+    "date": "2026-12-24T14:00:00+02:00",
+    "direction": "arrivals",
+    "location": "LONDRA_LTN",
+    "details": "Scheduled"
+  },
+  {
+    "flight": "W43870",
+    "airline": "W4",
+    "time": "14:15",
+    "date": "2026-12-24T14:15:00+02:00",
+    "direction": "arrivals",
+    "location": "CHIȘINĂU_RMO",
+    "details": "Scheduled"
+  },
+  {
+    "flight": "W47995",
+    "airline": "W4",
+    "time": "22:50",
+    "date": "2026-12-24T22:50:00+02:00",
+    "direction": "arrivals",
+    "location": "VALENCIA_VLC",
+    "details": "Scheduled"
+  },
+  {
+    "flight": "W43871",
+    "airline": "W4",
+    "time": "06:00",
+    "date": "2026-12-24T06:00:00+02:00",
+    "direction": "departures",
+    "location": "MEMMINGEN_FMM",
+    "details": "Departed"
+  },
+  {
+    "flight": "W43869",
+    "airline": "W4",
+    "time": "11:40",
+    "date": "2026-12-24T11:40:00+02:00",
+    "direction": "departures",
+    "location": "CHIȘINĂU_RMO",
+    "details": "Scheduled"
+  },
+  {
+    "flight": "W95400",
+    "airline": "W9",
+    "time": "14:35",
+    "date": "2026-12-24T14:35:00+02:00",
+    "direction": "departures",
+    "location": "LONDRA_LTN",
+    "details": "Scheduled"
+  },
+  {
+    "flight": "W47996",
+    "airline": "W4",
+    "time": "15:00",
+    "date": "2026-12-24T15:00:00+02:00",
+    "direction": "departures",
+    "location": "VALENCIA_VLC",
+    "details": "Scheduled"
+  }
+]
