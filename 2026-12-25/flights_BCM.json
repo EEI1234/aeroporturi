@@ -1,0 +1,62 @@
+[
+  {
+    "carrier": "W9",
+    "carrierName": "Wizz Air UK",
+    "flightNumber": "W93902",
+    "operatingCarrier": "W9",
+    "codeshares": [],
+    "scheduledAt": "2026-12-25T21:50:00Z",
+    "scheduledAtLocal": "2026-12-25T23:50:00+02:00",
+    "sourceStatus": "Scheduled",
+    "statusCode": "scheduled",
+    "statusColor": "gray",
+    "statusText": "Programat",
+    "origin": "LTN",
+    "originAirportName": "Aeroportul Luton",
+    "originCityName": "Londra",
+    "originCityCode": "LON",
+    "flightKey": "BCM:arrivals:W93902:2026-12-25",
+    "direction": "arrivals"
+  },
+  {
+    "carrier": "W9",
+    "carrierName": "Wizz Air UK",
+    "flightNumber": "W93901",
+    "operatingCarrier": "W9",
+    "codeshares": [],
+    "scheduledAt": "2026-12-25T22:25:00Z",
+    "scheduledAtLocal": "2026-12-26T00:25:00+02:00",
+    "sourceStatus": "Scheduled",
+    "statusCode": "scheduled",
+    "statusColor": "gray",
+    "statusText": "Programat",
+    "destination": "LTN",
+    "destinationAirportName": "Aeroportul Luton",
+    "destinationCityName": "Londra",
+    "destinationCityCode": "LON",
+    "flightKey": "BCM:departures:W93901:2026-12-26",
+    "direction": "departures"
+  },
+  {
+    "carrier": "DN",
+    "carrierName": "Dan Air",
+    "flightNumber": "DN421",
+    "operatingCarrier": "DN",
+    "codeshares": [
+      "X11505",
+      "A15244"
+    ],
+    "scheduledAt": "2026-12-26T03:45:00Z",
+    "scheduledAtLocal": "2026-12-26T05:45:00+02:00",
+    "sourceStatus": "Canceled",
+    "statusCode": "canceled",
+    "statusColor": "red",
+    "statusText": "Anulat",
+    "destination": "BGY",
+    "destinationAirportName": "Aeroportul Bergamo",
+    "destinationCityName": "Milano",
+    "destinationCityCode": "MIL",
+    "flightKey": "BCM:departures:DN421:2026-12-26",
+    "direction": "departures"
+  }
+]

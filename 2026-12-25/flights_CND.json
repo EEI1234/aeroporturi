@@ -1,0 +1,34 @@
+[
+  {
+    "flight": "TK1065",
+    "direction": "arrivals",
+    "date": "2026-12-25",
+    "time": "08:25",
+    "city": "Istanbul",
+    "airline": "Turkish Airlines"
+  },
+  {
+    "flight": "W95401",
+    "direction": "arrivals",
+    "date": "2026-12-25",
+    "time": "07:05",
+    "city": "London, Luton",
+    "airline": "Wizz Air"
+  },
+  {
+    "flight": "TK1066",
+    "direction": "departures",
+    "date": "2026-12-25",
+    "time": "09:30",
+    "city": "Istanbul",
+    "airline": "Turkish Airlines"
+  },
+  {
+    "flight": "W95402",
+    "direction": "departures",
+    "date": "2026-12-25",
+    "time": "13:10",
+    "city": "London, Luton",
+    "airline": "Wizz Air"
+  }
+]
