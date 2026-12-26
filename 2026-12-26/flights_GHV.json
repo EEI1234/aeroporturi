@@ -1,0 +1,128 @@
+[
+  {
+    "flight": "W46165",
+    "airline": "W4",
+    "time": "08:40",
+    "date": "2026-12-26T08:40:00+02:00",
+    "direction": "arrivals",
+    "location": "ROMA_FCO",
+    "details": "Scheduled"
+  },
+  {
+    "flight": "W46415",
+    "airline": "W4",
+    "time": "10:10",
+    "date": "2026-12-26T10:10:00+02:00",
+    "direction": "arrivals",
+    "location": "MILANO_MXP",
+    "details": "Scheduled"
+  },
+  {
+    "flight": "W43872",
+    "airline": "W4",
+    "time": "11:05",
+    "date": "2026-12-26T11:05:00+02:00",
+    "direction": "arrivals",
+    "location": "MEMMINGEN_FMM",
+    "details": "Scheduled"
+  },
+  {
+    "flight": "W43870",
+    "airline": "W4",
+    "time": "14:15",
+    "date": "2026-12-26T14:15:00+02:00",
+    "direction": "arrivals",
+    "location": "CHIȘINĂU_RMO",
+    "details": "Scheduled"
+  },
+  {
+    "flight": "W62483",
+    "airline": "W6",
+    "time": "15:25",
+    "date": "2026-12-26T15:25:00+02:00",
+    "direction": "arrivals",
+    "location": "BUDAPESTA_BUD",
+    "details": "Scheduled"
+  },
+  {
+    "flight": "W95399",
+    "airline": "W9",
+    "time": "20:20",
+    "date": "2026-12-26T20:20:00+02:00",
+    "direction": "arrivals",
+    "location": "LONDRA_LTN",
+    "details": "Scheduled"
+  },
+  {
+    "flight": "W47995",
+    "airline": "W4",
+    "time": "22:45",
+    "date": "2026-12-26T22:45:00+02:00",
+    "direction": "arrivals",
+    "location": "VALENCIA_VLC",
+    "details": "Scheduled"
+  },
+  {
+    "flight": "W43871",
+    "airline": "W4",
+    "time": "06:00",
+    "date": "2026-12-26T06:00:00+02:00",
+    "direction": "departures",
+    "location": "MEMMINGEN_FMM",
+    "details": "Departed"
+  },
+  {
+    "flight": "W46166",
+    "airline": "W4",
+    "time": "09:15",
+    "date": "2026-12-26T09:15:00+02:00",
+    "direction": "departures",
+    "location": "ROMA_FCO",
+    "details": "Scheduled"
+  },
+  {
+    "flight": "W46416",
+    "airline": "W4",
+    "time": "10:45",
+    "date": "2026-12-26T10:45:00+02:00",
+    "direction": "departures",
+    "location": "MILANO_MXP",
+    "details": "Scheduled"
+  },
+  {
+    "flight": "W43869",
+    "airline": "W4",
+    "time": "11:40",
+    "date": "2026-12-26T11:40:00+02:00",
+    "direction": "departures",
+    "location": "CHIȘINĂU_RMO",
+    "details": "Scheduled"
+  },
+  {
+    "flight": "W47996",
+    "airline": "W4",
+    "time": "15:00",
+    "date": "2026-12-26T15:00:00+02:00",
+    "direction": "departures",
+    "location": "VALENCIA_VLC",
+    "details": "Scheduled"
+  },
+  {
+    "flight": "W62484",
+    "airline": "W6",
+    "time": "16:00",
+    "date": "2026-12-26T16:00:00+02:00",
+    "direction": "departures",
+    "location": "BUDAPESTA_BUD",
+    "details": "Scheduled"
+  },
+  {
+    "flight": "W95400",
+    "airline": "W9",
+    "time": "20:55",
+    "date": "2026-12-26T20:55:00+02:00",
+    "direction": "departures",
+    "location": "LONDRA_LTN",
+    "details": "Scheduled"
+  }
+]

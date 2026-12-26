@@ -1,0 +1,20 @@
+[
+  {
+    "flight": "W93650",
+    "direction": "arrivals",
+    "date": "2026-12-26",
+    "time": "10:40",
+    "scheduledAt": "2026-12-26T10:40:00+02:00",
+    "city": "Londra",
+    "airline": "Wizz Air"
+  },
+  {
+    "flight": "W93649",
+    "direction": "departures",
+    "date": "2026-12-26",
+    "time": "11:30",
+    "scheduledAt": "2026-12-26T11:30:00+02:00",
+    "city": "Londra",
+    "airline": "Wizz Air"
+  }
+]
