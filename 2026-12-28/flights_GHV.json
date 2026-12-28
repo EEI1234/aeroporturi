@@ -1,0 +1,92 @@
+[
+  {
+    "flight": "W62483",
+    "airline": "W6",
+    "time": "09:05",
+    "date": "2026-12-28T09:05:00+02:00",
+    "direction": "arrivals",
+    "location": "BUDAPESTA_BUD",
+    "details": "Scheduled"
+  },
+  {
+    "flight": "W43872",
+    "airline": "W4",
+    "time": "11:10",
+    "date": "2026-12-28T11:10:00+02:00",
+    "direction": "arrivals",
+    "location": "KARLSRUHE/BADEN-BADEN_FKB",
+    "details": "Scheduled"
+  },
+  {
+    "flight": "W43866",
+    "airline": "W4",
+    "time": "14:20",
+    "date": "2026-12-28T14:20:00+02:00",
+    "direction": "arrivals",
+    "location": "NURNBERG_NUE",
+    "details": "Scheduled"
+  },
+  {
+    "flight": "W63874",
+    "airline": "W6",
+    "time": "15:25",
+    "date": "2026-12-28T15:25:00+02:00",
+    "direction": "arrivals",
+    "location": "DORTMUND_DTM",
+    "details": "Scheduled"
+  },
+  {
+    "flight": "W43876",
+    "airline": "W4",
+    "time": "19:30",
+    "date": "2026-12-28T19:30:00+02:00",
+    "direction": "arrivals",
+    "location": "BARCELONA_BCN",
+    "details": "Scheduled"
+  },
+  {
+    "flight": "W43867",
+    "airline": "W4",
+    "time": "06:00",
+    "date": "2026-12-28T06:00:00+02:00",
+    "direction": "departures",
+    "location": "KARLSRUHE/BADEN-BADEN_FKB",
+    "details": "Departed"
+  },
+  {
+    "flight": "W63873",
+    "airline": "W6",
+    "time": "09:40",
+    "date": "2026-12-28T09:40:00+02:00",
+    "direction": "departures",
+    "location": "DORTMUND_DTM",
+    "details": "Scheduled"
+  },
+  {
+    "flight": "W43875",
+    "airline": "W4",
+    "time": "12:25",
+    "date": "2026-12-28T12:25:00+02:00",
+    "direction": "departures",
+    "location": "BARCELONA_BCN",
+    "details": "Scheduled"
+  },
+  {
+    "flight": "W43865",
+    "airline": "W4",
+    "time": "14:55",
+    "date": "2026-12-28T14:55:00+02:00",
+    "direction": "departures",
+    "location": "NURNBERG_NUE",
+    "details": "Scheduled"
+  },
+  {
+    "flight": "W62484",
+    "airline": "W6",
+    "time": "16:00",
+    "date": "2026-12-28T16:00:00+02:00",
+    "direction": "departures",
+    "location": "BUDAPESTA_BUD",
+    "details": "Scheduled"
+  }
+]
