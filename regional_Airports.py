@@ -264,13 +264,55 @@ def parse_cra() -> list[dict]:
     if flights:
         script_dir = Path(__file__).resolve().parent
         script_sub_dir = script_dir / str(now_ro.date())
-        out_path = script_sub_dir / "flights_craiova.json"
+        out_path = script_sub_dir / "flights_CRA.json"
         save_and_merge_cra(flights, out_path)
         print(f"Saved craiova: {len(flights)} fetched (merged) -> {out_path}")
     else:
         print("Failed craiova: no flights retrieved")
     return flights
 
+#IAS
+def parse_ias() -> list[dict]:
+    headers = {
+            "Accept": "*/*",
+            "Accept-Language": "en-GB,en;q=0.9",
+            "Connection": "keep-alive",
+            "DNT": "1",
+            "Origin": "https://aeroport-iasi.ro",
+            "Referer": "https://aeroport-iasi.ro/",
+            "Sec-Fetch-Dest": "empty",
+            "Sec-Fetch-Mode": "cors",
+            "Sec-Fetch-Site": "cross-site",
+            "Sec-GPC": "1",
+            "User-Agent": (
+                "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) "
+                "Gecko/20100101 Firefox/162.0"
+            ),
+        }
+    base_date = (
+            now_ro.date() if now_ro.hour >= 6 else (now_ro.date() - timedelta(days=1))
+        )
+    
+    flights: list[dict] = []
+    url = (
+        f"https://data.aeroport.dev/v1/flights.json"
+    )
+    response = requests.get(url, headers=headers, timeout=25)
+    response.raise_for_status()
+    data = response.json()
+    items = data.get("flights") or []
+    flights.extend(items)
+    
+    if flights:
+        flights = filter_06_to_06(flights, base_date, key="scheduledAt")
+        print(f"[DEBUG] Total flights after 06:00-06:00 filter: {len(flights)}")
+        out_path = write_JSON(flights, "ias")
+        print(f"Saved IAS: {len(flights)} flights -> {out_path}")
+    else:
+        print("Failed IAS: no flights retrieved")
+    return flights
+
+# Zboruri de tip html
 # GHV
 def get_flights(today_rows_arrivals, upcoming_rows_arrivals, today_rows_departures, upcoming_rows_departures) -> list[dict]:
     data_all = []
@@ -532,3 +574,5 @@ if __name__ == "__main__":
     parse_suj()
     parse_ghv()
     parse_cnd()
+    parse_ias()
+    # pass

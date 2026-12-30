@@ -86,7 +86,10 @@ for airport in airports:
 
     try:
         data = json.loads(raw_text)
-        out_path = out_dir / f"flights_{airport}_{today_date}_{suffix}.json"
+        if airport == 'henri-coanda':
+            out_path = out_dir / f"flights_OTP_{today_date}_{suffix}.json"
+        elif airport == 'baneasa':
+            out_path = out_dir / f"flights_BBU_{today_date}_{suffix}.json"
         out_path.write_text(
             json.dumps(data, ensure_ascii=False, indent=2),
             encoding="utf-8",
