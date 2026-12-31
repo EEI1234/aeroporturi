@@ -1,0 +1,18 @@
+[
+  {
+    "flight": "RO622",
+    "direction": "departures",
+    "date": "31.12.2026",
+    "time": "12:50",
+    "city": "Bucuresti (OTP)",
+    "airline": "Tarom"
+  },
+  {
+    "flight": "RO621",
+    "direction": "arrivals",
+    "date": "31.12.2026",
+    "time": "12:25",
+    "city": "Bucuresti (OTP)",
+    "airline": "Tarom"
+  }
+]

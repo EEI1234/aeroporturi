@@ -1,0 +1,1718 @@
+[
+  {
+    "id": "ah1qfh6jgnoqed17",
+    "type": "arrival",
+    "flight_number": "FR9548",
+    "airline": {
+      "code": "FR",
+      "name": "Ryanair",
+      "icon": "ryanair-icon.png",
+      "icon_url": "https://www.airportcluj.ro/wp-content/uploads/assets/airlines/ryanair-icon.png"
+    },
+    "flight_time": "2026-12-31T07:40:10Z",
+    "est_or_sct": "2026-12-31T07:40:10.000000Z",
+    "display_time": "2026-12-31T07:40:10.000000Z",
+    "display_override": false,
+    "origin": {
+      "iata": "BVA",
+      "icao": "LFOB",
+      "name": "Paris Beauvais",
+      "name_api": "Beauvais",
+      "name_ro": "Paris Beauvais",
+      "aliases": "paris|beauvais|bva"
+    },
+    "destination": {
+      "iata": "CLJ",
+      "icao": "LRCL",
+      "name": "Cluj-Napoca",
+      "name_api": "Cluj-napoca",
+      "name_ro": "Cluj-Napoca",
+      "aliases": "cluj|cluj-napoca|clj"
+    },
+    "scheduled": "2026-12-31T07:40:10Z",
+    "estimated": "2026-12-31T07:40:10Z",
+    "actual": "",
+    "status_code": "EST",
+    "status": "Estimat 09:40",
+    "gate": "",
+    "baggage_claim": [],
+    "status_api": ""
+  },
+  {
+    "id": "ah1qfi0p1iq0h5zo",
+    "type": "arrival",
+    "flight_number": "LX1880",
+    "airline": {
+      "code": "LX",
+      "name": "Swiss International",
+      "icon": "swiss-icon.png",
+      "icon_url": "https://www.airportcluj.ro/wp-content/uploads/assets/airlines/swiss-icon.png"
+    },
+    "flight_time": "2026-12-31T08:05:10Z",
+    "est_or_sct": "2026-12-31T08:05:10.000000Z",
+    "display_time": "2026-12-31T08:05:10.000000Z",
+    "display_override": false,
+    "origin": {
+      "iata": "ZRH",
+      "icao": "LSZH",
+      "name": "Zürich",
+      "name_api": "Zurich",
+      "name_ro": "Zürich",
+      "aliases": "zurich|zürich|zurih|zrh"
+    },
+    "destination": {
+      "iata": "CLJ",
+      "icao": "LRCL",
+      "name": "Cluj-Napoca",
+      "name_api": "Cluj-napoca",
+      "name_ro": "Cluj-Napoca",
+      "aliases": "cluj|cluj-napoca|clj"
+    },
+    "scheduled": "2026-12-31T08:05:10Z",
+    "estimated": "2026-12-31T08:05:10Z",
+    "actual": "",
+    "status_code": "EST",
+    "status": "Estimat 10:05",
+    "gate": "",
+    "baggage_claim": [],
+    "status_api": ""
+  },
+  {
+    "id": "ah1qfiy92evtw749",
+    "type": "arrival",
+    "flight_number": "W43382",
+    "airline": {
+      "code": "W4",
+      "name": "Wizz Air Malta",
+      "icon": "wizz-air-icon-2026-01.png",
+      "icon_url": "https://www.airportcluj.ro/wp-content/uploads/assets/airlines/wizz-air-icon-2026-01.png"
+    },
+    "flight_time": "2026-12-31T09:25:10Z",
+    "est_or_sct": "2026-12-31T09:25:10.000000Z",
+    "display_time": "2026-12-31T09:25:10.000000Z",
+    "display_override": false,
+    "origin": {
+      "iata": "BGY",
+      "icao": "LIME",
+      "name": "Bergamo (Milano)",
+      "name_api": "Bergamo",
+      "name_ro": "Bergamo (Milano)",
+      "aliases": "bergamo|milano bergamo|orio al serio|bgy"
+    },
+    "destination": {
+      "iata": "CLJ",
+      "icao": "LRCL",
+      "name": "Cluj-Napoca",
+      "name_api": "Cluj-napoca",
+      "name_ro": "Cluj-Napoca",
+      "aliases": "cluj|cluj-napoca|clj"
+    },
+    "scheduled": "2026-12-31T09:25:10Z",
+    "estimated": "2026-12-31T09:25:10Z",
+    "actual": "",
+    "status_code": "EST",
+    "status": "Estimat 11:25",
+    "gate": "",
+    "baggage_claim": [],
+    "status_api": ""
+  },
+  {
+    "id": "ah1qfjr79h5nmgpl",
+    "type": "arrival",
+    "flight_number": "W43352",
+    "airline": {
+      "code": "W4",
+      "name": "Wizz Air Malta",
+      "icon": "wizz-air-icon-2026-01.png",
+      "icon_url": "https://www.airportcluj.ro/wp-content/uploads/assets/airlines/wizz-air-icon-2026-01.png"
+    },
+    "flight_time": "2026-12-31T09:50:10Z",
+    "est_or_sct": "2026-12-31T09:50:10.000000Z",
+    "display_time": "2026-12-31T09:50:10.000000Z",
+    "display_override": false,
+    "origin": {
+      "iata": "CRL",
+      "icao": "EBCI",
+      "name": "Bruxelles Charleroi",
+      "name_api": "Charleroi",
+      "name_ro": "Bruxelles Charleroi",
+      "aliases": "bruxelles|brussels|charleroi|crl"
+    },
+    "destination": {
+      "iata": "CLJ",
+      "icao": "LRCL",
+      "name": "Cluj-Napoca",
+      "name_api": "Cluj-napoca",
+      "name_ro": "Cluj-Napoca",
+      "aliases": "cluj|cluj-napoca|clj"
+    },
+    "scheduled": "2026-12-31T09:50:10Z",
+    "estimated": "2026-12-31T09:50:10Z",
+    "actual": "",
+    "status_code": "EST",
+    "status": "Estimat 11:50",
+    "gate": "",
+    "baggage_claim": [],
+    "status_api": ""
+  },
+  {
+    "id": "ah1qfl8fbmbzsl0y",
+    "type": "arrival",
+    "flight_number": "W43362",
+    "airline": {
+      "code": "W4",
+      "name": "Wizz Air Malta",
+      "icon": "wizz-air-icon-2026-01.png",
+      "icon_url": "https://www.airportcluj.ro/wp-content/uploads/assets/airlines/wizz-air-icon-2026-01.png"
+    },
+    "flight_time": "2026-12-31T10:25:10Z",
+    "est_or_sct": "2026-12-31T10:25:10.000000Z",
+    "display_time": "2026-12-31T10:25:10.000000Z",
+    "display_override": false,
+    "origin": {
+      "iata": "DTM",
+      "icao": "EDLW",
+      "name": "Dortmund",
+      "name_api": "Dortmund",
+      "name_ro": "Dortmund",
+      "aliases": "dortmund|dtm"
+    },
+    "destination": {
+      "iata": "CLJ",
+      "icao": "LRCL",
+      "name": "Cluj-Napoca",
+      "name_api": "Cluj-napoca",
+      "name_ro": "Cluj-Napoca",
+      "aliases": "cluj|cluj-napoca|clj"
+    },
+    "scheduled": "2026-12-31T10:25:10Z",
+    "estimated": "2026-12-31T10:25:10Z",
+    "actual": "",
+    "status_code": "EST",
+    "status": "Estimat 12:25",
+    "gate": "",
+    "baggage_claim": [],
+    "status_api": ""
+  },
+  {
+    "id": "ah1qfm241p2kfg35",
+    "type": "arrival",
+    "flight_number": "W43314",
+    "airline": {
+      "code": "W4",
+      "name": "Wizz Air Malta",
+      "icon": "wizz-air-icon-2026-01.png",
+      "icon_url": "https://www.airportcluj.ro/wp-content/uploads/assets/airlines/wizz-air-icon-2026-01.png"
+    },
+    "flight_time": "2026-12-31T10:35:10Z",
+    "est_or_sct": "2026-12-31T10:35:10.000000Z",
+    "display_time": "2026-12-31T10:35:10.000000Z",
+    "display_override": false,
+    "origin": {
+      "iata": "LBA",
+      "icao": "EGNM",
+      "name": "Leeds",
+      "name_api": "Leeds",
+      "name_ro": "Leeds",
+      "aliases": "leeds|bradford|lba"
+    },
+    "destination": {
+      "iata": "CLJ",
+      "icao": "LRCL",
+      "name": "Cluj-Napoca",
+      "name_api": "Cluj-napoca",
+      "name_ro": "Cluj-Napoca",
+      "aliases": "cluj|cluj-napoca|clj"
+    },
+    "scheduled": "2026-12-31T10:35:10Z",
+    "estimated": "2026-12-31T10:35:10Z",
+    "actual": "",
+    "status_code": "EST",
+    "status": "Estimat 12:35",
+    "gate": "",
+    "baggage_claim": [],
+    "status_api": ""
+  },
+  {
+    "id": "ah1qfn1f7kv5lylc",
+    "type": "arrival",
+    "flight_number": "W43302",
+    "airline": {
+      "code": "W4",
+      "name": "Wizz Air Malta",
+      "icon": "wizz-air-icon-2026-01.png",
+      "icon_url": "https://www.airportcluj.ro/wp-content/uploads/assets/airlines/wizz-air-icon-2026-01.png"
+    },
+    "flight_time": "2026-12-31T11:00:10Z",
+    "est_or_sct": "2026-12-31T11:00:10.000000Z",
+    "display_time": "2026-12-31T11:00:10.000000Z",
+    "display_override": false,
+    "origin": {
+      "iata": "LTN",
+      "icao": "EGGW",
+      "name": "Londra Luton",
+      "name_api": "London Luton",
+      "name_ro": "Londra Luton",
+      "aliases": "londra|london|luton|ltn"
+    },
+    "destination": {
+      "iata": "CLJ",
+      "icao": "LRCL",
+      "name": "Cluj-Napoca",
+      "name_api": "Cluj-napoca",
+      "name_ro": "Cluj-Napoca",
+      "aliases": "cluj|cluj-napoca|clj"
+    },
+    "scheduled": "2026-12-31T11:00:10Z",
+    "estimated": "2026-12-31T11:00:10Z",
+    "actual": "",
+    "status_code": "EST",
+    "status": "Estimat 13:00",
+    "gate": "",
+    "baggage_claim": [],
+    "status_api": ""
+  },
+  {
+    "id": "ah1qfqbflmsmonko",
+    "type": "arrival",
+    "flight_number": "RO643",
+    "airline": {
+      "code": "RO",
+      "name": "TAROM",
+      "icon": "tarom-icon.png",
+      "icon_url": "https://www.airportcluj.ro/wp-content/uploads/assets/airlines/tarom-icon.png"
+    },
+    "flight_time": "2026-12-31T11:35:10Z",
+    "est_or_sct": "2026-12-31T11:35:10.000000Z",
+    "display_time": "2026-12-31T11:35:10.000000Z",
+    "display_override": false,
+    "origin": {
+      "iata": "OTP",
+      "icao": "LROP",
+      "name": "București (Otopeni)",
+      "name_api": "Bucharest",
+      "name_ro": "București (Otopeni)",
+      "aliases": "bucuresti|bucurești|bucharest|otopeni|henri coanda|henri coandă|otp"
+    },
+    "destination": {
+      "iata": "CLJ",
+      "icao": "LRCL",
+      "name": "Cluj-Napoca",
+      "name_api": "Cluj-napoca",
+      "name_ro": "Cluj-Napoca",
+      "aliases": "cluj|cluj-napoca|clj"
+    },
+    "scheduled": "2026-12-31T11:35:10Z",
+    "estimated": "2026-12-31T11:35:10Z",
+    "actual": "",
+    "status_code": "EST",
+    "status": "Estimat 13:35",
+    "gate": "",
+    "baggage_claim": [],
+    "status_api": ""
+  },
+  {
+    "id": "ah1qfqym695eyv8h",
+    "type": "arrival",
+    "flight_number": "FR845",
+    "airline": {
+      "code": "FR",
+      "name": "Ryanair",
+      "icon": "ryanair-icon.png",
+      "icon_url": "https://www.airportcluj.ro/wp-content/uploads/assets/airlines/ryanair-icon.png"
+    },
+    "flight_time": "2026-12-31T11:35:10Z",
+    "est_or_sct": "2026-12-31T11:35:10.000000Z",
+    "display_time": "2026-12-31T11:35:10.000000Z",
+    "display_override": false,
+    "origin": {
+      "iata": "BGY",
+      "icao": "LIME",
+      "name": "Bergamo (Milano)",
+      "name_api": "Bergamo",
+      "name_ro": "Bergamo (Milano)",
+      "aliases": "bergamo|milano bergamo|orio al serio|bgy"
+    },
+    "destination": {
+      "iata": "CLJ",
+      "icao": "LRCL",
+      "name": "Cluj-Napoca",
+      "name_api": "Cluj-napoca",
+      "name_ro": "Cluj-Napoca",
+      "aliases": "cluj|cluj-napoca|clj"
+    },
+    "scheduled": "2026-12-31T11:35:10Z",
+    "estimated": "2026-12-31T11:35:10Z",
+    "actual": "",
+    "status_code": "EST",
+    "status": "Estimat 13:35",
+    "gate": "",
+    "baggage_claim": [],
+    "status_api": ""
+  },
+  {
+    "id": "ah1qfrv5upcapxwp",
+    "type": "arrival",
+    "flight_number": "LH1668",
+    "airline": {
+      "code": "LH",
+      "name": "Lufthansa",
+      "icon": "lufthansa-icon.png",
+      "icon_url": "https://www.airportcluj.ro/wp-content/uploads/assets/airlines/lufthansa-icon.png"
+    },
+    "flight_time": "2026-12-31T11:50:10Z",
+    "est_or_sct": "2026-12-31T11:50:10.000000Z",
+    "display_time": "2026-12-31T11:50:10.000000Z",
+    "display_override": false,
+    "origin": {
+      "iata": "MUC",
+      "icao": "EDDM",
+      "name": "München",
+      "name_api": "Munich",
+      "name_ro": "München",
+      "aliases": "munchen|münchen|munich|muenchen|munchen airport|muc"
+    },
+    "destination": {
+      "iata": "CLJ",
+      "icao": "LRCL",
+      "name": "Cluj-Napoca",
+      "name_api": "Cluj-napoca",
+      "name_ro": "Cluj-Napoca",
+      "aliases": "cluj|cluj-napoca|clj"
+    },
+    "scheduled": "2026-12-31T11:50:10Z",
+    "estimated": "2026-12-31T11:50:10Z",
+    "actual": "",
+    "status_code": "EST",
+    "status": "Estimat 13:50",
+    "gate": "",
+    "baggage_claim": [],
+    "status_api": ""
+  },
+  {
+    "id": "ah1qfsndo23fi947",
+    "type": "arrival",
+    "flight_number": "W43444",
+    "airline": {
+      "code": "W4",
+      "name": "Wizz Air Malta",
+      "icon": "wizz-air-icon-2026-01.png",
+      "icon_url": "https://www.airportcluj.ro/wp-content/uploads/assets/airlines/wizz-air-icon-2026-01.png"
+    },
+    "flight_time": "2026-12-31T12:55:10Z",
+    "est_or_sct": "2026-12-31T12:55:10.000000Z",
+    "display_time": "2026-12-31T12:55:10.000000Z",
+    "display_override": false,
+    "origin": {
+      "iata": "OTP",
+      "icao": "LROP",
+      "name": "București (Otopeni)",
+      "name_api": "Bucharest",
+      "name_ro": "București (Otopeni)",
+      "aliases": "bucuresti|bucurești|bucharest|otopeni|henri coanda|henri coandă|otp"
+    },
+    "destination": {
+      "iata": "CLJ",
+      "icao": "LRCL",
+      "name": "Cluj-Napoca",
+      "name_api": "Cluj-napoca",
+      "name_ro": "Cluj-Napoca",
+      "aliases": "cluj|cluj-napoca|clj"
+    },
+    "scheduled": "2026-12-31T12:55:10Z",
+    "estimated": "2026-12-31T12:55:10Z",
+    "actual": "",
+    "status_code": "EST",
+    "status": "Estimat 14:55",
+    "gate": "",
+    "baggage_claim": [],
+    "status_api": ""
+  },
+  {
+    "id": "ah1qftl1ulccdyc1",
+    "type": "arrival",
+    "flight_number": "W43394",
+    "airline": {
+      "code": "W4",
+      "name": "Wizz Air Malta",
+      "icon": "wizz-air-icon-2026-01.png",
+      "icon_url": "https://www.airportcluj.ro/wp-content/uploads/assets/airlines/wizz-air-icon-2026-01.png"
+    },
+    "flight_time": "2026-12-31T14:20:10Z",
+    "est_or_sct": "2026-12-31T14:20:10.000000Z",
+    "display_time": "2026-12-31T14:20:10.000000Z",
+    "display_override": false,
+    "origin": {
+      "iata": "BLQ",
+      "icao": "LIPE",
+      "name": "Bologna",
+      "name_api": "Bologna",
+      "name_ro": "Bologna",
+      "aliases": "bologna|blq"
+    },
+    "destination": {
+      "iata": "CLJ",
+      "icao": "LRCL",
+      "name": "Cluj-Napoca",
+      "name_api": "Cluj-napoca",
+      "name_ro": "Cluj-Napoca",
+      "aliases": "cluj|cluj-napoca|clj"
+    },
+    "scheduled": "2026-12-31T14:20:10Z",
+    "estimated": "2026-12-31T14:20:10Z",
+    "actual": "",
+    "status_code": "EST",
+    "status": "Estimat 16:20",
+    "gate": "",
+    "baggage_claim": [],
+    "status_api": ""
+  },
+  {
+    "id": "ah1qg7obd9j4n4q7",
+    "type": "arrival",
+    "flight_number": "W43372",
+    "airline": {
+      "code": "W4",
+      "name": "Wizz Air Malta",
+      "icon": "wizz-air-icon-2026-01.png",
+      "icon_url": "https://www.airportcluj.ro/wp-content/uploads/assets/airlines/wizz-air-icon-2026-01.png"
+    },
+    "flight_time": "2026-12-31T15:40:10Z",
+    "est_or_sct": "2026-12-31T15:40:10.000000Z",
+    "display_time": "2026-12-31T15:40:10.000000Z",
+    "display_override": false,
+    "origin": {
+      "iata": "BSL",
+      "icao": "LFSB",
+      "name": "Basel",
+      "name_api": "Basel",
+      "name_ro": "Basel",
+      "aliases": "basel|basilea|mulhouse|bsl"
+    },
+    "destination": {
+      "iata": "CLJ",
+      "icao": "LRCL",
+      "name": "Cluj-Napoca",
+      "name_api": "Cluj-napoca",
+      "name_ro": "Cluj-Napoca",
+      "aliases": "cluj|cluj-napoca|clj"
+    },
+    "scheduled": "2026-12-31T15:40:10Z",
+    "estimated": "2026-12-31T15:40:10Z",
+    "actual": "",
+    "status_code": "EST",
+    "status": "Estimat 17:40",
+    "gate": "",
+    "baggage_claim": [],
+    "status_api": ""
+  },
+  {
+    "id": "ah1qg650xbegnquz",
+    "type": "arrival",
+    "flight_number": "W43368",
+    "airline": {
+      "code": "W4",
+      "name": "Wizz Air Malta",
+      "icon": "wizz-air-icon-2026-01.png",
+      "icon_url": "https://www.airportcluj.ro/wp-content/uploads/assets/airlines/wizz-air-icon-2026-01.png"
+    },
+    "flight_time": "2026-12-31T16:05:10Z",
+    "est_or_sct": "2026-12-31T16:05:10.000000Z",
+    "display_time": "2026-12-31T16:05:10.000000Z",
+    "display_override": false,
+    "origin": {
+      "iata": "STR",
+      "icao": "EDDS",
+      "name": "Stuttgart",
+      "name_api": "Stuttgart",
+      "name_ro": "Stuttgart",
+      "aliases": "stuttgart|str"
+    },
+    "destination": {
+      "iata": "CLJ",
+      "icao": "LRCL",
+      "name": "Cluj-Napoca",
+      "name_api": "Cluj-napoca",
+      "name_ro": "Cluj-Napoca",
+      "aliases": "cluj|cluj-napoca|clj"
+    },
+    "scheduled": "2026-12-31T16:05:10Z",
+    "estimated": "2026-12-31T16:05:10Z",
+    "actual": "",
+    "status_code": "EST",
+    "status": "Estimat 18:05",
+    "gate": "",
+    "baggage_claim": [],
+    "status_api": ""
+  },
+  {
+    "id": "ah1qg91qhobtqbte",
+    "type": "arrival",
+    "flight_number": "FR9547",
+    "airline": {
+      "code": "FR",
+      "name": "Ryanair",
+      "icon": "ryanair-icon.png",
+      "icon_url": "https://www.airportcluj.ro/wp-content/uploads/assets/airlines/ryanair-icon.png"
+    },
+    "flight_time": "2026-12-31T16:50:10Z",
+    "est_or_sct": "2026-12-31T16:50:10.000000Z",
+    "display_time": "2026-12-31T16:50:10.000000Z",
+    "display_override": false,
+    "origin": {
+      "iata": "CRL",
+      "icao": "EBCI",
+      "name": "Bruxelles Charleroi",
+      "name_api": "Charleroi",
+      "name_ro": "Bruxelles Charleroi",
+      "aliases": "bruxelles|brussels|charleroi|crl"
+    },
+    "destination": {
+      "iata": "CLJ",
+      "icao": "LRCL",
+      "name": "Cluj-Napoca",
+      "name_api": "Cluj-napoca",
+      "name_ro": "Cluj-Napoca",
+      "aliases": "cluj|cluj-napoca|clj"
+    },
+    "scheduled": "2026-12-31T16:50:10Z",
+    "estimated": "2026-12-31T16:50:10Z",
+    "actual": "",
+    "status_code": "EST",
+    "status": "Estimat 18:50",
+    "gate": "",
+    "baggage_claim": [],
+    "status_api": ""
+  },
+  {
+    "id": "ah1qgft4y2hxquos",
+    "type": "arrival",
+    "flight_number": "W43342",
+    "airline": {
+      "code": "W4",
+      "name": "Wizz Air Malta",
+      "icon": "wizz-air-icon-2026-01.png",
+      "icon_url": "https://www.airportcluj.ro/wp-content/uploads/assets/airlines/wizz-air-icon-2026-01.png"
+    },
+    "flight_time": "2026-12-31T17:25:10Z",
+    "est_or_sct": "2026-12-31T17:25:10.000000Z",
+    "display_time": "2026-12-31T17:25:10.000000Z",
+    "display_override": false,
+    "origin": {
+      "iata": "EIN",
+      "icao": "EHEH",
+      "name": "Eindhoven",
+      "name_api": "Eindhoven",
+      "name_ro": "Eindhoven",
+      "aliases": "eindhoven|ein"
+    },
+    "destination": {
+      "iata": "CLJ",
+      "icao": "LRCL",
+      "name": "Cluj-Napoca",
+      "name_api": "Cluj-napoca",
+      "name_ro": "Cluj-Napoca",
+      "aliases": "cluj|cluj-napoca|clj"
+    },
+    "scheduled": "2026-12-31T17:25:10Z",
+    "estimated": "2026-12-31T17:25:10Z",
+    "actual": "",
+    "status_code": "EST",
+    "status": "Estimat 19:25",
+    "gate": "",
+    "baggage_claim": [],
+    "status_api": ""
+  },
+  {
+    "id": "ah1qgi9f4376v8cb",
+    "type": "arrival",
+    "flight_number": "FR2485",
+    "airline": {
+      "code": "FR",
+      "name": "Ryanair",
+      "icon": "ryanair-icon.png",
+      "icon_url": "https://www.airportcluj.ro/wp-content/uploads/assets/airlines/ryanair-icon.png"
+    },
+    "flight_time": "2026-12-31T18:25:10Z",
+    "est_or_sct": "2026-12-31T18:25:10.000000Z",
+    "display_time": "2026-12-31T18:25:10.000000Z",
+    "display_override": false,
+    "origin": {
+      "iata": "STN",
+      "icao": "EGSS",
+      "name": "Londra Stansted",
+      "name_api": "Londra Stansted",
+      "name_ro": "Londra Stansted",
+      "aliases": "londra|london|stansted|stn"
+    },
+    "destination": {
+      "iata": "CLJ",
+      "icao": "LRCL",
+      "name": "Cluj-Napoca",
+      "name_api": "Cluj-napoca",
+      "name_ro": "Cluj-Napoca",
+      "aliases": "cluj|cluj-napoca|clj"
+    },
+    "scheduled": "2026-12-31T18:25:10Z",
+    "estimated": "2026-12-31T18:25:10Z",
+    "actual": "",
+    "status_code": "EST",
+    "status": "Estimat 20:25",
+    "gate": "",
+    "baggage_claim": [],
+    "status_api": ""
+  },
+  {
+    "id": "ah1qgn535fvv45x3",
+    "type": "arrival",
+    "flight_number": "TK1347",
+    "airline": {
+      "code": "TK",
+      "name": "Turkish Airlines",
+      "icon": "turkish-icon.png",
+      "icon_url": "https://www.airportcluj.ro/wp-content/uploads/assets/airlines/turkish-icon.png"
+    },
+    "flight_time": "2026-12-31T18:35:10Z",
+    "est_or_sct": "2026-12-31T18:35:10.000000Z",
+    "display_time": "2026-12-31T18:35:10.000000Z",
+    "display_override": false,
+    "origin": {
+      "iata": "IST",
+      "icao": "LTBA",
+      "name": "Istanbul",
+      "name_api": "Istanbul",
+      "name_ro": "Istanbul",
+      "aliases": "istanbul|ist"
+    },
+    "destination": {
+      "iata": "CLJ",
+      "icao": "LRCL",
+      "name": "Cluj-Napoca",
+      "name_api": "Cluj-napoca",
+      "name_ro": "Cluj-Napoca",
+      "aliases": "cluj|cluj-napoca|clj"
+    },
+    "scheduled": "2026-12-31T18:35:10Z",
+    "estimated": "2026-12-31T18:35:10Z",
+    "actual": "",
+    "status_code": "EST",
+    "status": "Estimat 20:35",
+    "gate": "",
+    "baggage_claim": [],
+    "status_api": ""
+  },
+  {
+    "id": "ah1qgo6e65cokgzr",
+    "type": "arrival",
+    "flight_number": "W43438",
+    "airline": {
+      "code": "W4",
+      "name": "Wizz Air Malta",
+      "icon": "wizz-air-icon-2026-01.png",
+      "icon_url": "https://www.airportcluj.ro/wp-content/uploads/assets/airlines/wizz-air-icon-2026-01.png"
+    },
+    "flight_time": "2026-12-31T21:20:10Z",
+    "est_or_sct": "2026-12-31T21:20:10.000000Z",
+    "display_time": "2026-12-31T21:20:10.000000Z",
+    "display_override": false,
+    "origin": {
+      "iata": "RAK",
+      "icao": "GMMX",
+      "name": "Marrakesh",
+      "name_api": "Marrakesh",
+      "name_ro": "",
+      "aliases": ""
+    },
+    "destination": {
+      "iata": "CLJ",
+      "icao": "LRCL",
+      "name": "Cluj-Napoca",
+      "name_api": "Cluj-napoca",
+      "name_ro": "Cluj-Napoca",
+      "aliases": "cluj|cluj-napoca|clj"
+    },
+    "scheduled": "2026-12-31T21:20:10Z",
+    "estimated": "2026-12-31T21:20:10Z",
+    "actual": "",
+    "status_code": "EST",
+    "status": "Estimat 23:20",
+    "gate": "",
+    "baggage_claim": [],
+    "status_api": ""
+  },
+  {
+    "id": "ah1qgp11yc5ex669",
+    "type": "arrival",
+    "flight_number": "W43440",
+    "airline": {
+      "code": "W4",
+      "name": "Wizz Air Malta",
+      "icon": "wizz-air-icon-2026-01.png",
+      "icon_url": "https://www.airportcluj.ro/wp-content/uploads/assets/airlines/wizz-air-icon-2026-01.png"
+    },
+    "flight_time": "2026-12-31T21:25:10Z",
+    "est_or_sct": "2026-12-31T21:25:10.000000Z",
+    "display_time": "2026-12-31T21:25:10.000000Z",
+    "display_override": false,
+    "origin": {
+      "iata": "MMX",
+      "icao": "ESMS",
+      "name": "Malmö",
+      "name_api": "Malmo",
+      "name_ro": "Malmö",
+      "aliases": "malmo|malmö|mmx"
+    },
+    "destination": {
+      "iata": "CLJ",
+      "icao": "LRCL",
+      "name": "Cluj-Napoca",
+      "name_api": "Cluj-napoca",
+      "name_ro": "Cluj-Napoca",
+      "aliases": "cluj|cluj-napoca|clj"
+    },
+    "scheduled": "2026-12-31T21:25:10Z",
+    "estimated": "2026-12-31T21:25:10Z",
+    "actual": "",
+    "status_code": "EST",
+    "status": "Estimat 23:25",
+    "gate": "",
+    "baggage_claim": [],
+    "status_api": ""
+  },
+  {
+    "id": "ah1qgqrh8p3832hp",
+    "type": "arrival",
+    "flight_number": "W43406",
+    "airline": {
+      "code": "W4",
+      "name": "Wizz Air Malta",
+      "icon": "wizz-air-icon-2026-01.png",
+      "icon_url": "https://www.airportcluj.ro/wp-content/uploads/assets/airlines/wizz-air-icon-2026-01.png"
+    },
+    "flight_time": "2026-12-31T23:35:10Z",
+    "est_or_sct": "2026-12-31T23:35:10.000000Z",
+    "display_time": "2026-12-31T23:35:10.000000Z",
+    "display_override": false,
+    "origin": {
+      "iata": "BCN",
+      "icao": "LEBL",
+      "name": "Barcelona",
+      "name_api": "Barcelona",
+      "name_ro": "Barcelona",
+      "aliases": "barcelona|bcn"
+    },
+    "destination": {
+      "iata": "CLJ",
+      "icao": "LRCL",
+      "name": "Cluj-Napoca",
+      "name_api": "Cluj-napoca",
+      "name_ro": "Cluj-Napoca",
+      "aliases": "cluj|cluj-napoca|clj"
+    },
+    "scheduled": "2026-12-31T23:35:10Z",
+    "estimated": "2026-12-31T23:35:10Z",
+    "actual": "",
+    "status_code": "EST",
+    "status": "Estimat 01:35",
+    "gate": "",
+    "baggage_claim": [],
+    "status_api": ""
+  },
+  {
+    "id": "ah1qgrrgqb7048c3",
+    "type": "arrival",
+    "flight_number": "W43304",
+    "airline": {
+      "code": "W4",
+      "name": "Wizz Air Malta",
+      "icon": "wizz-air-icon-2026-01.png",
+      "icon_url": "https://www.airportcluj.ro/wp-content/uploads/assets/airlines/wizz-air-icon-2026-01.png"
+    },
+    "flight_time": "2027-01-01T00:45:10Z",
+    "est_or_sct": "2027-01-01T00:45:10.000000Z",
+    "display_time": "2027-01-01T00:45:10.000000Z",
+    "display_override": false,
+    "origin": {
+      "iata": "LTN",
+      "icao": "EGGW",
+      "name": "Londra Luton",
+      "name_api": "London Luton",
+      "name_ro": "Londra Luton",
+      "aliases": "londra|london|luton|ltn"
+    },
+    "destination": {
+      "iata": "CLJ",
+      "icao": "LRCL",
+      "name": "Cluj-Napoca",
+      "name_api": "Cluj-napoca",
+      "name_ro": "Cluj-Napoca",
+      "aliases": "cluj|cluj-napoca|clj"
+    },
+    "scheduled": "2027-01-01T00:45:10Z",
+    "estimated": "2027-01-01T00:45:10Z",
+    "actual": "",
+    "status_code": "EST",
+    "status": "Estimat 02:45",
+    "gate": "",
+    "baggage_claim": [],
+    "status_api": ""
+  },
+  {
+    "id": "ah1qcy2qjg7zg6c6",
+    "type": "departure",
+    "flight_number": "W43351",
+    "airline": {
+      "code": "W4",
+      "name": "Wizz Air Malta",
+      "icon": "wizz-air-icon-2026-01.png",
+      "icon_url": "https://www.airportcluj.ro/wp-content/uploads/assets/airlines/wizz-air-icon-2026-01.png"
+    },
+    "flight_time": "2026-12-31T04:10:10Z",
+    "est_or_sct": "2026-12-31T04:10:10.000000Z",
+    "display_time": "2026-12-31T04:10:10.000000Z",
+    "display_override": false,
+    "origin": {
+      "iata": "CLJ",
+      "icao": "LRCL",
+      "name": "Cluj-Napoca",
+      "name_api": "Cluj-napoca",
+      "name_ro": "Cluj-Napoca",
+      "aliases": "cluj|cluj-napoca|clj"
+    },
+    "destination": {
+      "iata": "CRL",
+      "icao": "EBCI",
+      "name": "Bruxelles Charleroi",
+      "name_api": "Charleroi",
+      "name_ro": "Bruxelles Charleroi",
+      "aliases": "bruxelles|brussels|charleroi|crl"
+    },
+    "scheduled": "2026-12-31T04:10:10Z",
+    "estimated": "",
+    "actual": "",
+    "status_code": "BSTx",
+    "status": "Îmbarcare",
+    "gate": "A7",
+    "baggage_claim": [],
+    "status_api": "BOARDING"
+  },
+  {
+    "id": "ah1qcyxl4gv5h56j",
+    "type": "departure",
+    "flight_number": "W43301",
+    "airline": {
+      "code": "W4",
+      "name": "Wizz Air Malta",
+      "icon": "wizz-air-icon-2026-01.png",
+      "icon_url": "https://www.airportcluj.ro/wp-content/uploads/assets/airlines/wizz-air-icon-2026-01.png"
+    },
+    "flight_time": "2026-12-31T04:15:10Z",
+    "est_or_sct": "2026-12-31T04:15:10.000000Z",
+    "display_time": "2026-12-31T04:15:10.000000Z",
+    "display_override": false,
+    "origin": {
+      "iata": "CLJ",
+      "icao": "LRCL",
+      "name": "Cluj-Napoca",
+      "name_api": "Cluj-napoca",
+      "name_ro": "Cluj-Napoca",
+      "aliases": "cluj|cluj-napoca|clj"
+    },
+    "destination": {
+      "iata": "LTN",
+      "icao": "EGGW",
+      "name": "Londra Luton",
+      "name_api": "London Luton",
+      "name_ro": "Londra Luton",
+      "aliases": "londra|london|luton|ltn"
+    },
+    "scheduled": "2026-12-31T04:15:10Z",
+    "estimated": "",
+    "actual": "",
+    "status_code": "BSTx",
+    "status": "Îmbarcare",
+    "gate": "B2",
+    "baggage_claim": [],
+    "status_api": "BOARDING"
+  },
+  {
+    "id": "ah1qdibpl88ftwjb",
+    "type": "departure",
+    "flight_number": "W43381",
+    "airline": {
+      "code": "W4",
+      "name": "Wizz Air Malta",
+      "icon": "wizz-air-icon-2026-01.png",
+      "icon_url": "https://www.airportcluj.ro/wp-content/uploads/assets/airlines/wizz-air-icon-2026-01.png"
+    },
+    "flight_time": "2026-12-31T04:45:10Z",
+    "est_or_sct": "2026-12-31T04:45:10.000000Z",
+    "display_time": "2026-12-31T04:45:10.000000Z",
+    "display_override": false,
+    "origin": {
+      "iata": "CLJ",
+      "icao": "LRCL",
+      "name": "Cluj-Napoca",
+      "name_api": "Cluj-napoca",
+      "name_ro": "Cluj-Napoca",
+      "aliases": "cluj|cluj-napoca|clj"
+    },
+    "destination": {
+      "iata": "BGY",
+      "icao": "LIME",
+      "name": "Bergamo (Milano)",
+      "name_api": "Bergamo",
+      "name_ro": "Bergamo (Milano)",
+      "aliases": "bergamo|milano bergamo|orio al serio|bgy"
+    },
+    "scheduled": "2026-12-31T04:45:10Z",
+    "estimated": "",
+    "actual": "",
+    "status_code": "BSTx",
+    "status": "Îmbarcare",
+    "gate": "A4",
+    "baggage_claim": [],
+    "status_api": "BOARDING"
+  },
+  {
+    "id": "ah1qdj28jlh4on4n",
+    "type": "departure",
+    "flight_number": "W43361",
+    "airline": {
+      "code": "W4",
+      "name": "Wizz Air Malta",
+      "icon": "wizz-air-icon-2026-01.png",
+      "icon_url": "https://www.airportcluj.ro/wp-content/uploads/assets/airlines/wizz-air-icon-2026-01.png"
+    },
+    "flight_time": "2026-12-31T05:10:10Z",
+    "est_or_sct": "2026-12-31T05:10:10.000000Z",
+    "display_time": "2026-12-31T05:10:10.000000Z",
+    "display_override": false,
+    "origin": {
+      "iata": "CLJ",
+      "icao": "LRCL",
+      "name": "Cluj-Napoca",
+      "name_api": "Cluj-napoca",
+      "name_ro": "Cluj-Napoca",
+      "aliases": "cluj|cluj-napoca|clj"
+    },
+    "destination": {
+      "iata": "DTM",
+      "icao": "EDLW",
+      "name": "Dortmund",
+      "name_api": "Dortmund",
+      "name_ro": "Dortmund",
+      "aliases": "dortmund|dtm"
+    },
+    "scheduled": "2026-12-31T05:10:10Z",
+    "estimated": "",
+    "actual": "",
+    "status_code": "CHKx",
+    "status": "Check-in deschis 15-18",
+    "gate": "A2",
+    "baggage_claim": [],
+    "status_api": "CHECK-IN 15-18"
+  },
+  {
+    "id": "ah1qdmjgfjywgek0",
+    "type": "departure",
+    "flight_number": "FR9549",
+    "airline": {
+      "code": "FR",
+      "name": "Ryanair",
+      "icon": "ryanair-icon.png",
+      "icon_url": "https://www.airportcluj.ro/wp-content/uploads/assets/airlines/ryanair-icon.png"
+    },
+    "flight_time": "2026-12-31T08:10:10Z",
+    "est_or_sct": "2026-12-31T08:10:10.000000Z",
+    "display_time": "2026-12-31T08:10:10.000000Z",
+    "display_override": false,
+    "origin": {
+      "iata": "CLJ",
+      "icao": "LRCL",
+      "name": "Cluj-Napoca",
+      "name_api": "Cluj-napoca",
+      "name_ro": "Cluj-Napoca",
+      "aliases": "cluj|cluj-napoca|clj"
+    },
+    "destination": {
+      "iata": "BVA",
+      "icao": "LFOB",
+      "name": "Paris Beauvais",
+      "name_api": "Beauvais",
+      "name_ro": "Paris Beauvais",
+      "aliases": "paris|beauvais|bva"
+    },
+    "scheduled": "2026-12-31T08:10:10Z",
+    "estimated": "",
+    "actual": "",
+    "status_code": "EST",
+    "status": "—",
+    "gate": "A3",
+    "baggage_claim": [],
+    "status_api": ""
+  },
+  {
+    "id": "ah1qdnxb642tla22",
+    "type": "departure",
+    "flight_number": "LX1881",
+    "airline": {
+      "code": "LX",
+      "name": "Swiss International",
+      "icon": "swiss-icon.png",
+      "icon_url": "https://www.airportcluj.ro/wp-content/uploads/assets/airlines/swiss-icon.png"
+    },
+    "flight_time": "2026-12-31T08:45:10Z",
+    "est_or_sct": "2026-12-31T08:45:10.000000Z",
+    "display_time": "2026-12-31T08:45:10.000000Z",
+    "display_override": false,
+    "origin": {
+      "iata": "CLJ",
+      "icao": "LRCL",
+      "name": "Cluj-Napoca",
+      "name_api": "Cluj-napoca",
+      "name_ro": "Cluj-Napoca",
+      "aliases": "cluj|cluj-napoca|clj"
+    },
+    "destination": {
+      "iata": "ZRH",
+      "icao": "LSZH",
+      "name": "Zürich",
+      "name_api": "Zurich",
+      "name_ro": "Zürich",
+      "aliases": "zurich|zürich|zurih|zrh"
+    },
+    "scheduled": "2026-12-31T08:45:10Z",
+    "estimated": "",
+    "actual": "",
+    "status_code": "EST",
+    "status": "—",
+    "gate": "A1",
+    "baggage_claim": [],
+    "status_api": ""
+  },
+  {
+    "id": "ah1qdwvn8q44kr6w",
+    "type": "departure",
+    "flight_number": "W43393",
+    "airline": {
+      "code": "W4",
+      "name": "Wizz Air Malta",
+      "icon": "wizz-air-icon-2026-01.png",
+      "icon_url": "https://www.airportcluj.ro/wp-content/uploads/assets/airlines/wizz-air-icon-2026-01.png"
+    },
+    "flight_time": "2026-12-31T10:00:10Z",
+    "est_or_sct": "2026-12-31T10:00:10.000000Z",
+    "display_time": "2026-12-31T10:00:10.000000Z",
+    "display_override": false,
+    "origin": {
+      "iata": "CLJ",
+      "icao": "LRCL",
+      "name": "Cluj-Napoca",
+      "name_api": "Cluj-napoca",
+      "name_ro": "Cluj-Napoca",
+      "aliases": "cluj|cluj-napoca|clj"
+    },
+    "destination": {
+      "iata": "BLQ",
+      "icao": "LIPE",
+      "name": "Bologna",
+      "name_api": "Bologna",
+      "name_ro": "Bologna",
+      "aliases": "bologna|blq"
+    },
+    "scheduled": "2026-12-31T10:00:10Z",
+    "estimated": "",
+    "actual": "",
+    "status_code": "EST",
+    "status": "—",
+    "gate": "A7",
+    "baggage_claim": [],
+    "status_api": ""
+  },
+  {
+    "id": "ah1qdqaa892prny2",
+    "type": "departure",
+    "flight_number": "W43371",
+    "airline": {
+      "code": "W4",
+      "name": "Wizz Air Malta",
+      "icon": "wizz-air-icon-2026-01.png",
+      "icon_url": "https://www.airportcluj.ro/wp-content/uploads/assets/airlines/wizz-air-icon-2026-01.png"
+    },
+    "flight_time": "2026-12-31T10:45:10Z",
+    "est_or_sct": "2026-12-31T10:45:10.000000Z",
+    "display_time": "2026-12-31T10:45:10.000000Z",
+    "display_override": false,
+    "origin": {
+      "iata": "CLJ",
+      "icao": "LRCL",
+      "name": "Cluj-Napoca",
+      "name_api": "Cluj-napoca",
+      "name_ro": "Cluj-Napoca",
+      "aliases": "cluj|cluj-napoca|clj"
+    },
+    "destination": {
+      "iata": "BSL",
+      "icao": "LFSB",
+      "name": "Basel",
+      "name_api": "Basel",
+      "name_ro": "Basel",
+      "aliases": "basel|basilea|mulhouse|bsl"
+    },
+    "scheduled": "2026-12-31T10:45:10Z",
+    "estimated": "",
+    "actual": "",
+    "status_code": "EST",
+    "status": "—",
+    "gate": "A5",
+    "baggage_claim": [],
+    "status_api": ""
+  },
+  {
+    "id": "ah1qdr91if3lrkpy",
+    "type": "departure",
+    "flight_number": "W43437",
+    "airline": {
+      "code": "W4",
+      "name": "Wizz Air Malta",
+      "icon": "wizz-air-icon-2026-01.png",
+      "icon_url": "https://www.airportcluj.ro/wp-content/uploads/assets/airlines/wizz-air-icon-2026-01.png"
+    },
+    "flight_time": "2026-12-31T11:20:10Z",
+    "est_or_sct": "2026-12-31T11:20:10.000000Z",
+    "display_time": "2026-12-31T11:20:10.000000Z",
+    "display_override": false,
+    "origin": {
+      "iata": "CLJ",
+      "icao": "LRCL",
+      "name": "Cluj-Napoca",
+      "name_api": "Cluj-napoca",
+      "name_ro": "Cluj-Napoca",
+      "aliases": "cluj|cluj-napoca|clj"
+    },
+    "destination": {
+      "iata": "RAK",
+      "icao": "GMMX",
+      "name": "Marrakesh",
+      "name_api": "Marrakesh",
+      "name_ro": "",
+      "aliases": ""
+    },
+    "scheduled": "2026-12-31T11:20:10Z",
+    "estimated": "",
+    "actual": "",
+    "status_code": "EST",
+    "status": "—",
+    "gate": "B3",
+    "baggage_claim": [],
+    "status_api": ""
+  },
+  {
+    "id": "ah1qdy72smut5ytn",
+    "type": "departure",
+    "flight_number": "W43367",
+    "airline": {
+      "code": "W4",
+      "name": "Wizz Air Malta",
+      "icon": "wizz-air-icon-2026-01.png",
+      "icon_url": "https://www.airportcluj.ro/wp-content/uploads/assets/airlines/wizz-air-icon-2026-01.png"
+    },
+    "flight_time": "2026-12-31T11:25:10Z",
+    "est_or_sct": "2026-12-31T11:25:10.000000Z",
+    "display_time": "2026-12-31T11:25:10.000000Z",
+    "display_override": false,
+    "origin": {
+      "iata": "CLJ",
+      "icao": "LRCL",
+      "name": "Cluj-Napoca",
+      "name_api": "Cluj-napoca",
+      "name_ro": "Cluj-Napoca",
+      "aliases": "cluj|cluj-napoca|clj"
+    },
+    "destination": {
+      "iata": "STR",
+      "icao": "EDDS",
+      "name": "Stuttgart",
+      "name_api": "Stuttgart",
+      "name_ro": "Stuttgart",
+      "aliases": "stuttgart|str"
+    },
+    "scheduled": "2026-12-31T11:25:10Z",
+    "estimated": "",
+    "actual": "",
+    "status_code": "EST",
+    "status": "—",
+    "gate": "A2",
+    "baggage_claim": [],
+    "status_api": ""
+  },
+  {
+    "id": "ah1qe0h4l2i2iy90",
+    "type": "departure",
+    "flight_number": "W43341",
+    "airline": {
+      "code": "W4",
+      "name": "Wizz Air Malta",
+      "icon": "wizz-air-icon-2026-01.png",
+      "icon_url": "https://www.airportcluj.ro/wp-content/uploads/assets/airlines/wizz-air-icon-2026-01.png"
+    },
+    "flight_time": "2026-12-31T11:55:10Z",
+    "est_or_sct": "2026-12-31T11:55:10.000000Z",
+    "display_time": "2026-12-31T11:55:10.000000Z",
+    "display_override": false,
+    "origin": {
+      "iata": "CLJ",
+      "icao": "LRCL",
+      "name": "Cluj-Napoca",
+      "name_api": "Cluj-napoca",
+      "name_ro": "Cluj-Napoca",
+      "aliases": "cluj|cluj-napoca|clj"
+    },
+    "destination": {
+      "iata": "EIN",
+      "icao": "EHEH",
+      "name": "Eindhoven",
+      "name_api": "Eindhoven",
+      "name_ro": "Eindhoven",
+      "aliases": "eindhoven|ein"
+    },
+    "scheduled": "2026-12-31T11:55:10Z",
+    "estimated": "",
+    "actual": "",
+    "status_code": "EST",
+    "status": "—",
+    "gate": "A4",
+    "baggage_claim": [],
+    "status_api": ""
+  },
+  {
+    "id": "ah1qe3ff4h2qraum",
+    "type": "departure",
+    "flight_number": "RO644",
+    "airline": {
+      "code": "RO",
+      "name": "TAROM",
+      "icon": "tarom-icon.png",
+      "icon_url": "https://www.airportcluj.ro/wp-content/uploads/assets/airlines/tarom-icon.png"
+    },
+    "flight_time": "2026-12-31T12:00:10Z",
+    "est_or_sct": "2026-12-31T12:00:10.000000Z",
+    "display_time": "2026-12-31T12:00:10.000000Z",
+    "display_override": false,
+    "origin": {
+      "iata": "CLJ",
+      "icao": "LRCL",
+      "name": "Cluj-Napoca",
+      "name_api": "Cluj-napoca",
+      "name_ro": "Cluj-Napoca",
+      "aliases": "cluj|cluj-napoca|clj"
+    },
+    "destination": {
+      "iata": "OTP",
+      "icao": "LROP",
+      "name": "București (Otopeni)",
+      "name_api": "Bucharest",
+      "name_ro": "București (Otopeni)",
+      "aliases": "bucuresti|bucurești|bucharest|otopeni|henri coanda|henri coandă|otp"
+    },
+    "scheduled": "2026-12-31T12:00:10Z",
+    "estimated": "",
+    "actual": "",
+    "status_code": "EST",
+    "status": "—",
+    "gate": "A6",
+    "baggage_claim": [],
+    "status_api": ""
+  },
+  {
+    "id": "ah1qe495tq25k1h3",
+    "type": "departure",
+    "flight_number": "FR844",
+    "airline": {
+      "code": "FR",
+      "name": "Ryanair",
+      "icon": "ryanair-icon.png",
+      "icon_url": "https://www.airportcluj.ro/wp-content/uploads/assets/airlines/ryanair-icon.png"
+    },
+    "flight_time": "2026-12-31T12:05:10Z",
+    "est_or_sct": "2026-12-31T12:05:10.000000Z",
+    "display_time": "2026-12-31T12:05:10.000000Z",
+    "display_override": false,
+    "origin": {
+      "iata": "CLJ",
+      "icao": "LRCL",
+      "name": "Cluj-Napoca",
+      "name_api": "Cluj-napoca",
+      "name_ro": "Cluj-Napoca",
+      "aliases": "cluj|cluj-napoca|clj"
+    },
+    "destination": {
+      "iata": "BGY",
+      "icao": "LIME",
+      "name": "Bergamo (Milano)",
+      "name_api": "Bergamo",
+      "name_ro": "Bergamo (Milano)",
+      "aliases": "bergamo|milano bergamo|orio al serio|bgy"
+    },
+    "scheduled": "2026-12-31T12:05:10Z",
+    "estimated": "",
+    "actual": "",
+    "status_code": "EST",
+    "status": "—",
+    "gate": "A3",
+    "baggage_claim": [],
+    "status_api": ""
+  },
+  {
+    "id": "ah1qe4ynadny1osx",
+    "type": "departure",
+    "flight_number": "LH1669",
+    "airline": {
+      "code": "LH",
+      "name": "Lufthansa",
+      "icon": "lufthansa-icon.png",
+      "icon_url": "https://www.airportcluj.ro/wp-content/uploads/assets/airlines/lufthansa-icon.png"
+    },
+    "flight_time": "2026-12-31T12:35:10Z",
+    "est_or_sct": "2026-12-31T12:35:10.000000Z",
+    "display_time": "2026-12-31T12:35:10.000000Z",
+    "display_override": false,
+    "origin": {
+      "iata": "CLJ",
+      "icao": "LRCL",
+      "name": "Cluj-Napoca",
+      "name_api": "Cluj-napoca",
+      "name_ro": "Cluj-Napoca",
+      "aliases": "cluj|cluj-napoca|clj"
+    },
+    "destination": {
+      "iata": "MUC",
+      "icao": "EDDM",
+      "name": "München",
+      "name_api": "Munich",
+      "name_ro": "München",
+      "aliases": "munchen|münchen|munich|muenchen|munchen airport|muc"
+    },
+    "scheduled": "2026-12-31T12:35:10Z",
+    "estimated": "",
+    "actual": "",
+    "status_code": "EST",
+    "status": "—",
+    "gate": "A1",
+    "baggage_claim": [],
+    "status_api": ""
+  },
+  {
+    "id": "ah1qe6yjigx8b9ba",
+    "type": "departure",
+    "flight_number": "W43443",
+    "airline": {
+      "code": "W4",
+      "name": "Wizz Air Malta",
+      "icon": "wizz-air-icon-2026-01.png",
+      "icon_url": "https://www.airportcluj.ro/wp-content/uploads/assets/airlines/wizz-air-icon-2026-01.png"
+    },
+    "flight_time": "2026-12-31T13:30:10Z",
+    "est_or_sct": "2026-12-31T13:30:10.000000Z",
+    "display_time": "2026-12-31T13:30:10.000000Z",
+    "display_override": false,
+    "origin": {
+      "iata": "CLJ",
+      "icao": "LRCL",
+      "name": "Cluj-Napoca",
+      "name_api": "Cluj-napoca",
+      "name_ro": "Cluj-Napoca",
+      "aliases": "cluj|cluj-napoca|clj"
+    },
+    "destination": {
+      "iata": "OTP",
+      "icao": "LROP",
+      "name": "București (Otopeni)",
+      "name_api": "Bucharest",
+      "name_ro": "București (Otopeni)",
+      "aliases": "bucuresti|bucurești|bucharest|otopeni|henri coanda|henri coandă|otp"
+    },
+    "scheduled": "2026-12-31T13:30:10Z",
+    "estimated": "",
+    "actual": "",
+    "status_code": "EST",
+    "status": "—",
+    "gate": "A7",
+    "baggage_claim": [],
+    "status_api": ""
+  },
+  {
+    "id": "ah1qe8056cghbfkz",
+    "type": "departure",
+    "flight_number": "W43401",
+    "airline": {
+      "code": "W4",
+      "name": "Wizz Air Malta",
+      "icon": "wizz-air-icon-2026-01.png",
+      "icon_url": "https://www.airportcluj.ro/wp-content/uploads/assets/airlines/wizz-air-icon-2026-01.png"
+    },
+    "flight_time": "2026-12-31T15:20:10Z",
+    "est_or_sct": "2026-12-31T15:20:10.000000Z",
+    "display_time": "2026-12-31T15:20:10.000000Z",
+    "display_override": false,
+    "origin": {
+      "iata": "CLJ",
+      "icao": "LRCL",
+      "name": "Cluj-Napoca",
+      "name_api": "Cluj-napoca",
+      "name_ro": "Cluj-Napoca",
+      "aliases": "cluj|cluj-napoca|clj"
+    },
+    "destination": {
+      "iata": "MAD",
+      "icao": "LEMD",
+      "name": "Madrid",
+      "name_api": "Madrid",
+      "name_ro": "Madrid",
+      "aliases": "madrid|mad"
+    },
+    "scheduled": "2026-12-31T15:20:10Z",
+    "estimated": "",
+    "actual": "",
+    "status_code": "EST",
+    "status": "—",
+    "gate": "A5",
+    "baggage_claim": [],
+    "status_api": ""
+  },
+  {
+    "id": "ah1qeaobb1mqe6hw",
+    "type": "departure",
+    "flight_number": "W43439",
+    "airline": {
+      "code": "W4",
+      "name": "Wizz Air Malta",
+      "icon": "wizz-air-icon-2026-01.png",
+      "icon_url": "https://www.airportcluj.ro/wp-content/uploads/assets/airlines/wizz-air-icon-2026-01.png"
+    },
+    "flight_time": "2026-12-31T16:40:10Z",
+    "est_or_sct": "2026-12-31T16:40:10.000000Z",
+    "display_time": "2026-12-31T16:40:10.000000Z",
+    "display_override": false,
+    "origin": {
+      "iata": "CLJ",
+      "icao": "LRCL",
+      "name": "Cluj-Napoca",
+      "name_api": "Cluj-napoca",
+      "name_ro": "Cluj-Napoca",
+      "aliases": "cluj|cluj-napoca|clj"
+    },
+    "destination": {
+      "iata": "MMX",
+      "icao": "ESMS",
+      "name": "Malmö",
+      "name_api": "Malmo",
+      "name_ro": "Malmö",
+      "aliases": "malmo|malmö|mmx"
+    },
+    "scheduled": "2026-12-31T16:40:10Z",
+    "estimated": "",
+    "actual": "",
+    "status_code": "EST",
+    "status": "—",
+    "gate": "A2",
+    "baggage_claim": [],
+    "status_api": ""
+  },
+  {
+    "id": "ah1qebenizm0i9h5",
+    "type": "departure",
+    "flight_number": "W43405",
+    "airline": {
+      "code": "W4",
+      "name": "Wizz Air Malta",
+      "icon": "wizz-air-icon-2026-01.png",
+      "icon_url": "https://www.airportcluj.ro/wp-content/uploads/assets/airlines/wizz-air-icon-2026-01.png"
+    },
+    "flight_time": "2026-12-31T16:40:10Z",
+    "est_or_sct": "2026-12-31T16:40:10.000000Z",
+    "display_time": "2026-12-31T16:40:10.000000Z",
+    "display_override": false,
+    "origin": {
+      "iata": "CLJ",
+      "icao": "LRCL",
+      "name": "Cluj-Napoca",
+      "name_api": "Cluj-napoca",
+      "name_ro": "Cluj-Napoca",
+      "aliases": "cluj|cluj-napoca|clj"
+    },
+    "destination": {
+      "iata": "BCN",
+      "icao": "LEBL",
+      "name": "Barcelona",
+      "name_api": "Barcelona",
+      "name_ro": "Barcelona",
+      "aliases": "barcelona|bcn"
+    },
+    "scheduled": "2026-12-31T16:40:10Z",
+    "estimated": "",
+    "actual": "",
+    "status_code": "EST",
+    "status": "—",
+    "gate": "A4",
+    "baggage_claim": [],
+    "status_api": ""
+  },
+  {
+    "id": "ah1qecekhny3amcp",
+    "type": "departure",
+    "flight_number": "FR9546",
+    "airline": {
+      "code": "FR",
+      "name": "Ryanair",
+      "icon": "ryanair-icon.png",
+      "icon_url": "https://www.airportcluj.ro/wp-content/uploads/assets/airlines/ryanair-icon.png"
+    },
+    "flight_time": "2026-12-31T17:20:10Z",
+    "est_or_sct": "2026-12-31T17:20:10.000000Z",
+    "display_time": "2026-12-31T17:20:10.000000Z",
+    "display_override": false,
+    "origin": {
+      "iata": "CLJ",
+      "icao": "LRCL",
+      "name": "Cluj-Napoca",
+      "name_api": "Cluj-napoca",
+      "name_ro": "Cluj-Napoca",
+      "aliases": "cluj|cluj-napoca|clj"
+    },
+    "destination": {
+      "iata": "CRL",
+      "icao": "EBCI",
+      "name": "Bruxelles Charleroi",
+      "name_api": "Charleroi",
+      "name_ro": "Bruxelles Charleroi",
+      "aliases": "bruxelles|brussels|charleroi|crl"
+    },
+    "scheduled": "2026-12-31T17:20:10Z",
+    "estimated": "",
+    "actual": "",
+    "status_code": "EST",
+    "status": "—",
+    "gate": "A6",
+    "baggage_claim": [],
+    "status_api": ""
+  },
+  {
+    "id": "ah1qedvl8dvd5gfn",
+    "type": "departure",
+    "flight_number": "W43303",
+    "airline": {
+      "code": "W4",
+      "name": "Wizz Air Malta",
+      "icon": "wizz-air-icon-2026-01.png",
+      "icon_url": "https://www.airportcluj.ro/wp-content/uploads/assets/airlines/wizz-air-icon-2026-01.png"
+    },
+    "flight_time": "2026-12-31T17:55:50Z",
+    "est_or_sct": "2026-12-31T17:55:50.000000Z",
+    "display_time": "2026-12-31T17:55:50.000000Z",
+    "display_override": false,
+    "origin": {
+      "iata": "CLJ",
+      "icao": "LRCL",
+      "name": "Cluj-Napoca",
+      "name_api": "Cluj-napoca",
+      "name_ro": "Cluj-Napoca",
+      "aliases": "cluj|cluj-napoca|clj"
+    },
+    "destination": {
+      "iata": "LTN",
+      "icao": "EGGW",
+      "name": "Londra Luton",
+      "name_api": "London Luton",
+      "name_ro": "Londra Luton",
+      "aliases": "londra|london|luton|ltn"
+    },
+    "scheduled": "2026-12-31T17:55:50Z",
+    "estimated": "",
+    "actual": "",
+    "status_code": "EST",
+    "status": "—",
+    "gate": "B4",
+    "baggage_claim": [],
+    "status_api": ""
+  },
+  {
+    "id": "ah1qefhf1cvp0s13",
+    "type": "departure",
+    "flight_number": "FR2484",
+    "airline": {
+      "code": "FR",
+      "name": "Ryanair",
+      "icon": "ryanair-icon.png",
+      "icon_url": "https://www.airportcluj.ro/wp-content/uploads/assets/airlines/ryanair-icon.png"
+    },
+    "flight_time": "2026-12-31T18:55:50Z",
+    "est_or_sct": "2026-12-31T18:55:50.000000Z",
+    "display_time": "2026-12-31T18:55:50.000000Z",
+    "display_override": false,
+    "origin": {
+      "iata": "CLJ",
+      "icao": "LRCL",
+      "name": "Cluj-Napoca",
+      "name_api": "Cluj-napoca",
+      "name_ro": "Cluj-Napoca",
+      "aliases": "cluj|cluj-napoca|clj"
+    },
+    "destination": {
+      "iata": "STN",
+      "icao": "EGSS",
+      "name": "Londra Stansted",
+      "name_api": "Londra Stansted",
+      "name_ro": "Londra Stansted",
+      "aliases": "londra|london|stansted|stn"
+    },
+    "scheduled": "2026-12-31T18:55:50Z",
+    "estimated": "",
+    "actual": "",
+    "status_code": "EST",
+    "status": "—",
+    "gate": "B2",
+    "baggage_claim": [],
+    "status_api": ""
+  },
+  {
+    "id": "ah1qegf31rtq01o7",
+    "type": "departure",
+    "flight_number": "TK1348",
+    "airline": {
+      "code": "TK",
+      "name": "Turkish Airlines",
+      "icon": "turkish-icon.png",
+      "icon_url": "https://www.airportcluj.ro/wp-content/uploads/assets/airlines/turkish-icon.png"
+    },
+    "flight_time": "2026-12-31T19:25:10Z",
+    "est_or_sct": "2026-12-31T19:25:10.000000Z",
+    "display_time": "2026-12-31T19:25:10.000000Z",
+    "display_override": false,
+    "origin": {
+      "iata": "CLJ",
+      "icao": "LRCL",
+      "name": "Cluj-Napoca",
+      "name_api": "Cluj-napoca",
+      "name_ro": "Cluj-Napoca",
+      "aliases": "cluj|cluj-napoca|clj"
+    },
+    "destination": {
+      "iata": "IST",
+      "icao": "LTBA",
+      "name": "Istanbul",
+      "name_api": "Istanbul",
+      "name_ro": "Istanbul",
+      "aliases": "istanbul|ist"
+    },
+    "scheduled": "2026-12-31T19:25:10Z",
+    "estimated": "",
+    "actual": "",
+    "status_code": "EST",
+    "status": "—",
+    "gate": "B1",
+    "baggage_claim": [],
+    "status_api": ""
+  }
+]

@@ -6,6 +6,8 @@ import os
 from zoneinfo import ZoneInfo
 import requests
 from bs4 import BeautifulSoup
+import csv
+import io
 
 try:
     locale.setlocale(locale.LC_TIME, "ro_RO.UTF-8")
@@ -312,7 +314,79 @@ def parse_ias() -> list[dict]:
         print("Failed IAS: no flights retrieved")
     return flights
 
+# zboruri de tip CSV
+
+# OMR
+def parse_omr() -> list[dict]:
+    base_date = (
+        now_ro.date() if now_ro.hour >= 6 else (now_ro.date() - timedelta(days=1))
+    )
+    next_date = base_date + timedelta(days=1)
+
+    base_str = base_date.strftime("%d.%m.%Y")
+    next_str = next_date.strftime("%d.%m.%Y")
+
+    urls = {
+        "departures": "https://aeroportoradea.ro/data/plecari.csv",
+        "arrivals": "https://aeroportoradea.ro/data/sosiri.csv",
+    }
+
+    flights: list[dict] = []
+
+    for direction, url in urls.items():
+        response = requests.get(url, timeout=25)
+        response.raise_for_status()
+
+        reader = csv.reader(io.StringIO(response.content.decode("utf-8-sig")))
+        for row in reader:
+            if len(row) < 5:
+                continue
+
+            date_raw = row[0].strip()
+            logo_path = row[1].strip()
+            flight_code = row[2].strip()
+            city = row[3].strip()
+            time_str = row[4].strip()
+
+            if not date_raw or not time_str or ":" not in time_str:
+                continue
+
+            # Păstrăm doar fereastra locală [base_date 06:00, next_date 06:00)
+            in_window = (
+                (date_raw == base_str and time_str >= "06:00")
+                or (date_raw == next_str and time_str < "06:00")
+            )
+            if not in_window:
+                continue
+
+            airline = (
+                logo_path.rsplit("/", 1)[-1]
+                .split("-")[0]
+                .split(".")[0]
+                .capitalize()
+            )
+
+            flights.append(
+                {
+                    "flight": flight_code,
+                    "direction": direction,
+                    "date": date_raw,
+                    "time": time_str,
+                    "city": city,
+                    "airline": airline,
+                }
+            )
+
+    if flights:
+        out_path = write_JSON(flights, "omr")
+        print(f"Saved OMR: {len(flights)} flights -> {out_path}")
+    else:
+        print("Failed OMR: no flights retrieved")
+
+    return flights
+
 # Zboruri de tip html
+
 # GHV
 def get_flights(today_rows_arrivals, upcoming_rows_arrivals, today_rows_departures, upcoming_rows_departures) -> list[dict]:
     data_all = []
@@ -575,4 +649,5 @@ if __name__ == "__main__":
     parse_ghv()
     parse_cnd()
     parse_ias()
+    parse_omr()
     # pass
