@@ -724,6 +724,7 @@ def parse_sbz():
 
     return flights
 
+#TGM
 def parse_tgm():
     data = []
     today_str = now_ro.strftime("%d.%m.%Y")
