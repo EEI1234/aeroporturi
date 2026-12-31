@@ -1,0 +1,62 @@
+[
+  {
+    "flight": "W4 3817",
+    "origin": "Sibiu (SBZ)",
+    "destination": "Dortmund (DTM)",
+    "date": "31.12.2026",
+    "time": "07:00",
+    "city": "Dortmund",
+    "airline": "Wizz Air",
+    "status": "DEPARTED"
+  },
+  {
+    "flight": "W4 3818",
+    "origin": "Dortmund (DTM)",
+    "destination": "Sibiu (SBZ)",
+    "date": "31.12.2026",
+    "time": "09:15",
+    "city": "Sibiu",
+    "airline": "Wizz Air",
+    "status": "LANDED"
+  },
+  {
+    "flight": "W4 3815",
+    "origin": "Sibiu (SBZ)",
+    "destination": "Karlsruhe (FKB)",
+    "date": "31.12.2026",
+    "time": "13:20",
+    "city": "Karlsruhe",
+    "airline": "Wizz Air",
+    "status": "BOARDING"
+  },
+  {
+    "flight": "W4 3816",
+    "origin": "Karlsruhe (FKB)",
+    "destination": "Sibiu (SBZ)",
+    "date": "31.12.2026",
+    "time": "15:10",
+    "city": "Sibiu",
+    "airline": "Wizz Air",
+    "status": "SCHEDULED"
+  },
+  {
+    "flight": "W4 3813",
+    "origin": "Sibiu (SBZ)",
+    "destination": "Memmingen (FMM)",
+    "date": "31.12.2026",
+    "time": "18:50",
+    "city": "Memmingen",
+    "airline": "Wizz Air",
+    "status": "SCHEDULED"
+  },
+  {
+    "flight": "W4 3814",
+    "origin": "Memmingen (FMM)",
+    "destination": "Sibiu (SBZ)",
+    "date": "31.12.2026",
+    "time": "20:25",
+    "city": "Sibiu",
+    "airline": "Wizz Air",
+    "status": "SCHEDULED"
+  }
+]

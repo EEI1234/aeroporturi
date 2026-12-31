@@ -17,6 +17,13 @@ except locale.Error:
 RO_TZ = ZoneInfo("Europe/Bucharest")
 now_ro = dt.now(RO_TZ)
 
+def is_hour_minute(value):
+    try:
+        dt.strptime(value, "%H:%M")
+        return True
+    except ValueError:
+        return False
+
 
 def write_JSON(data: list[dict], iata: str, suffix: str = "") -> str:
     script_dir = os.path.dirname(os.path.abspath(__file__))
@@ -622,7 +629,7 @@ def parse_suj():
                 "date": date_iso,
                 "time": time_str,
                 "scheduledAt": scheduled_at,
-                "city": city,
+                "city": "London (LTN)" if city == 'Londra' else "",
                 "airline": airline,
             }
         )
@@ -640,6 +647,83 @@ def parse_suj():
 
     return flights
 
+#SBZ
+def parse_sbz():
+    base_date = (
+            now_ro.date() if now_ro.hour >= 6 else (now_ro.date() - timedelta(days=1))
+        )
+    next_date = base_date + timedelta(days=1)
+    base_str = base_date.strftime("%d.%m.%Y")
+    next_str = next_date.strftime("%d.%m.%Y")
+    
+    url = "https://www.sibiuairport.ro/en/informatii-zboruri/toate/"
+    response = requests.get(url, timeout=25)
+    response.raise_for_status()
+
+    soup = BeautifulSoup(response.content, "html.parser")
+    rows = soup.select('[id="#acordion_sosiri"] tr.row_info')
+
+    flights: list[dict] = []
+    
+    for tr in rows:
+        cols = tr.find_all("td")
+        if len(cols) < 12:
+            continue
+
+        time_tag = cols[0].find("time")
+        
+        raw_date = cols[1].get_text(strip=True)
+        date_iso = str(raw_date).replace("/",".")
+        
+        city_list_origin = cols[2].get_text(separator=" ",strip=True).split()
+        city = city_list_origin[1]
+        iata = city_list_origin[0]
+        city_origin = city + " ("+ iata +")"
+        
+        city_list_destination = cols[3].get_text(separator=" ",strip=True).split()
+        city = city_list_destination[1]
+        iata = city_list_destination[0]
+        city_destination = city + " ("+ iata +")"
+        
+        flight_number = cols[4].get_text(strip=True)
+        airline_raw = cols[5].find("img")
+        airline = str(airline_raw.get("alt","")).strip() if airline_raw else "-"
+        time_list = cols[6].get_text(separator=" ",strip=True).split()
+        time = time_list[1] if len(time_list) > 1 and is_hour_minute(time_list[1]) else "-" 
+        status = cols[11].get_text(strip=True)
+        
+        #print(city_origin,date_iso,time,city_destination,flight_number,airline,status)
+        # Keep only [base_date 06:00, next_date 06:00) in local RO time
+        if time == "-":
+            continue
+        in_window = (
+            (date_iso == base_str and time >= "06:00")
+            or (date_iso == next_str and time < "06:00")
+        )
+        if not in_window:
+            continue
+        
+        flights.append(
+            {
+                "flight": flight_number,
+                "origin": city_origin,
+                "destination": city_destination,
+                "date": date_iso,
+                "time": time,
+                "city": city,
+                "airline": airline,
+                "status": status,
+            }
+        )
+
+    if flights:
+        out_path = write_JSON(flights, "sbz")
+        print(f"Saved SBZ: {len(flights)} flights -> {out_path}")
+    else:
+        print("Failed SBZ: no flights retrieved")
+
+    return flights
+
 if __name__ == "__main__":
     parse_clj()
     parse_cra()
@@ -650,4 +734,5 @@ if __name__ == "__main__":
     parse_cnd()
     parse_ias()
     parse_omr()
+    parse_sbz()
     # pass
