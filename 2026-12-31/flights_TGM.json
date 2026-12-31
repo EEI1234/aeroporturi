@@ -1,0 +1,38 @@
+[
+  {
+    "direction": "arrival",
+    "date": "31.12.2026",
+    "time": "12:15",
+    "flight": "W4 3456",
+    "airline": "WIZZAIR MALTA",
+    "location": "Beauvais",
+    "details": "LANDED"
+  },
+  {
+    "direction": "arrival",
+    "date": "31.12.2026",
+    "time": "22:40",
+    "flight": "W4 3462",
+    "airline": "WIZZAIR MALTA",
+    "location": "Memmingen",
+    "details": "In curs"
+  },
+  {
+    "direction": "departure",
+    "date": "31.12.2026",
+    "time": "06:00",
+    "flight": "W4 3455",
+    "airline": "WIZZAIR MALTA",
+    "location": "Beauvais",
+    "details": "DEPARTED"
+  },
+  {
+    "direction": "departure",
+    "date": "31.12.2026",
+    "time": "13:30",
+    "flight": "W4 3461",
+    "airline": "WIZZAIR MALTA",
+    "location": "Memmingen",
+    "details": "In curs"
+  }
+]

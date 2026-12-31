@@ -724,6 +724,47 @@ def parse_sbz():
 
     return flights
 
+def parse_tgm():
+    data = []
+    today_str = now_ro.strftime("%d.%m.%Y")
+    tomorrow_str = (now_ro + timedelta(days=1)).strftime("%d.%m.%Y")
+
+    for direction in ["sosiri", "plecari"]:
+        url = f"https://aeroportultransilvania.ro/{direction}/"
+        response = requests.get(url)
+        response.raise_for_status()
+        soup = BeautifulSoup(response.content, "html.parser")
+        items = soup.select("div.ewf-schedule__flights ul.list li")
+        for li in items:
+
+            def get_text(cls: str) -> str:
+                elem = li.find("span", class_=cls)
+                return elem.get_text(strip=True) if elem else ""
+
+            flight_date = get_text("ewf-flight-date")
+            flight_time = get_text("ewf-flight-time")
+
+            if flight_date == today_str or (
+                flight_date == tomorrow_str and flight_time < "06:00"
+            ):
+                data.append(
+                    {
+                        "direction": "arrival" if direction == "sosiri" else "departure",
+                        "date": flight_date,
+                        "time": flight_time,
+                        "flight": get_text("ewf-flight-number"),
+                        "airline": get_text("ewf-flight-airline"),
+                        "location": get_text("ewf-flight-location"),
+                        "details": get_text("ewf-flight-details"),
+                    }
+                )
+    if data:
+        out_path = write_JSON(data, "tgm")
+        print(f"Saved TGM: {len(data)} flights -> {out_path}")
+    else:
+        print("Failed TGM: no flights found")
+    return data
+
 if __name__ == "__main__":
     parse_clj()
     parse_cra()
@@ -735,4 +776,5 @@ if __name__ == "__main__":
     parse_ias()
     parse_omr()
     parse_sbz()
+    parse_tgm()
     # pass
