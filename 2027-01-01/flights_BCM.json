@@ -1,0 +1,40 @@
+[
+  {
+    "carrier": "W9",
+    "carrierName": "Wizz Air UK",
+    "flightNumber": "W93902",
+    "operatingCarrier": "W9",
+    "codeshares": [],
+    "scheduledAt": "2027-01-01T21:50:00Z",
+    "scheduledAtLocal": "2027-01-01T23:50:00+02:00",
+    "sourceStatus": "Scheduled",
+    "statusCode": "scheduled",
+    "statusColor": "gray",
+    "statusText": "Programat",
+    "origin": "LTN",
+    "originAirportName": "Aeroportul Luton",
+    "originCityName": "Londra",
+    "originCityCode": "LON",
+    "flightKey": "BCM:arrivals:W93902:2027-01-01",
+    "direction": "arrivals"
+  },
+  {
+    "carrier": "W9",
+    "carrierName": "Wizz Air UK",
+    "flightNumber": "W93901",
+    "operatingCarrier": "W9",
+    "codeshares": [],
+    "scheduledAt": "2027-01-01T22:25:00Z",
+    "scheduledAtLocal": "2027-01-02T00:25:00+02:00",
+    "sourceStatus": "Scheduled",
+    "statusCode": "scheduled",
+    "statusColor": "gray",
+    "statusText": "Programat",
+    "destination": "LTN",
+    "destinationAirportName": "Aeroportul Luton",
+    "destinationCityName": "Londra",
+    "destinationCityCode": "LON",
+    "flightKey": "BCM:departures:W93901:2027-01-02",
+    "direction": "departures"
+  }
+]

@@ -1,0 +1,82 @@
+[
+  {
+    "flight": "LH2543",
+    "direction": "departures",
+    "date": "01.01.2027",
+    "time": "14:20",
+    "city": "Munchen (MUC)",
+    "airline": "Lufthansa"
+  },
+  {
+    "flight": "LO656",
+    "direction": "departures",
+    "date": "01.01.2027",
+    "time": "14:35",
+    "city": "Varsovia (WAW)",
+    "airline": "Lot"
+  },
+  {
+    "flight": "W4 7689",
+    "direction": "departures",
+    "date": "01.01.2027",
+    "time": "18:25",
+    "city": "Dortmund (DTM)",
+    "airline": "Wizz"
+  },
+  {
+    "flight": "W4 7692",
+    "direction": "departures",
+    "date": "01.01.2027",
+    "time": "19:35",
+    "city": "Milano Bergamo (BGY)",
+    "airline": "Wizz"
+  },
+  {
+    "flight": "W4 6238",
+    "direction": "departures",
+    "date": "01.01.2027",
+    "time": "23:40",
+    "city": "Roma (FCO)",
+    "airline": "Wizz"
+  },
+  {
+    "flight": "LH2542",
+    "direction": "arrivals",
+    "date": "01.01.2027",
+    "time": "13:40",
+    "city": "Munchen (MUC)",
+    "airline": "Lufthansa"
+  },
+  {
+    "flight": "LO655",
+    "direction": "arrivals",
+    "date": "01.01.2027",
+    "time": "13:55",
+    "city": "Varsovia (WAW)",
+    "airline": "Lot"
+  },
+  {
+    "flight": "W4 6237",
+    "direction": "arrivals",
+    "date": "01.01.2027",
+    "time": "17:50",
+    "city": "Roma (FCO)",
+    "airline": "Wizz"
+  },
+  {
+    "flight": "W4 7691",
+    "direction": "arrivals",
+    "date": "01.01.2027",
+    "time": "19:00",
+    "city": "Milano Bergamo (BGY)",
+    "airline": "Wizz"
+  },
+  {
+    "flight": "W4 7690",
+    "direction": "arrivals",
+    "date": "01.01.2027",
+    "time": "23:05",
+    "city": "Dortmund (DTM)",
+    "airline": "Wizz"
+  }
+]

@@ -1,0 +1,92 @@
+[
+  {
+    "flight": "W4 3813",
+    "origin": "Sibiu (SBZ)",
+    "destination": "Memmingen (FMM)",
+    "date": "01.01.2027",
+    "time": "06:15",
+    "city": "Memmingen",
+    "airline": "Wizz Air",
+    "status": "UNPROGRAMMED"
+  },
+  {
+    "flight": "W4 3814",
+    "origin": "Memmingen (FMM)",
+    "destination": "Sibiu (SBZ)",
+    "date": "01.01.2027",
+    "time": "07:45",
+    "city": "Sibiu",
+    "airline": "Wizz Air",
+    "status": "UNPROGRAMMED"
+  },
+  {
+    "flight": "W4 3819",
+    "origin": "Sibiu (SBZ)",
+    "destination": "Nürnberg (NUE)",
+    "date": "01.01.2027",
+    "time": "11:10",
+    "city": "Nürnberg",
+    "airline": "Wizz Air",
+    "status": "SCHEDULED"
+  },
+  {
+    "flight": "OS 707",
+    "origin": "Wien (VIE)",
+    "destination": "Sibiu (SBZ)",
+    "date": "01.01.2027",
+    "time": "13:05",
+    "city": "Sibiu",
+    "airline": "Austrian Airlines",
+    "status": "SCHEDULED"
+  },
+  {
+    "flight": "W4 3820",
+    "origin": "Nürnberg (NUE)",
+    "destination": "Sibiu (SBZ)",
+    "date": "01.01.2027",
+    "time": "12:40",
+    "city": "Sibiu",
+    "airline": "Wizz Air",
+    "status": "SCHEDULED"
+  },
+  {
+    "flight": "OS 708",
+    "origin": "Sibiu (SBZ)",
+    "destination": "Wien (VIE)",
+    "date": "01.01.2027",
+    "time": "16:10",
+    "city": "Wien",
+    "airline": "Austrian Airlines",
+    "status": "SCHEDULED"
+  },
+  {
+    "flight": "W4 3801",
+    "origin": "Sibiu (SBZ)",
+    "destination": "Londra (LTN)",
+    "date": "01.01.2027",
+    "time": "16:20",
+    "city": "Londra",
+    "airline": "Wizz Air",
+    "status": "SCHEDULED"
+  },
+  {
+    "flight": "W4 3802",
+    "origin": "Londra (LTN)",
+    "destination": "Sibiu (SBZ)",
+    "date": "01.01.2027",
+    "time": "18:15",
+    "city": "Sibiu",
+    "airline": "Wizz Air",
+    "status": "SCHEDULED"
+  },
+  {
+    "flight": "W4 3825",
+    "origin": "Sibiu (SBZ)",
+    "destination": "Madrid (MAD)",
+    "date": "02.01.2027",
+    "time": "05:45",
+    "city": "Madrid",
+    "airline": "Wizz Air",
+    "status": "SCHEDULED"
+  }
+]

@@ -1,0 +1,429 @@
+[
+  {
+    "airline": "Wizz Air Malta",
+    "airlineIataCode": "W4",
+    "airportIataCode": "LTN",
+    "airportName": "Londra/Luton",
+    "checkInDesks": [
+      "3",
+      "4",
+      "5"
+    ],
+    "direction": "departures",
+    "flightNumber": "W4 3651",
+    "gate": "1",
+    "id": "20480",
+    "scheduledAt": "2027-01-01T06:10:00+02:00",
+    "status": "scheduled",
+    "terminal": "T3"
+  },
+  {
+    "airline": "Ryanair",
+    "airlineIataCode": "FR",
+    "airportIataCode": "BVA",
+    "airportName": "Paris/Beauvais",
+    "direction": "arrivals",
+    "flightNumber": "FR 3114",
+    "id": "20471",
+    "scheduledAt": "2027-01-01T09:55:00+02:00",
+    "status": "scheduled"
+  },
+  {
+    "airline": "Ryanair",
+    "airlineIataCode": "FR",
+    "airportIataCode": "BVA",
+    "airportName": "Paris/Beauvais",
+    "checkInDesks": [
+      "11",
+      "12"
+    ],
+    "direction": "departures",
+    "flightNumber": "FR 3115",
+    "gate": "17",
+    "id": "20476",
+    "scheduledAt": "2027-01-01T10:20:00+02:00",
+    "status": "scheduled",
+    "terminal": "T4"
+  },
+  {
+    "airline": "Wizz Air Malta",
+    "airlineIataCode": "W4",
+    "airportIataCode": "BGY",
+    "airportName": "Bergamo",
+    "direction": "arrivals",
+    "estimatedAt": "2027-01-01T11:21:00+02:00",
+    "flightNumber": "W4 3672",
+    "id": "20477",
+    "scheduledAt": "2027-01-01T11:15:00+02:00",
+    "status": "scheduled"
+  },
+  {
+    "airline": "Wizz Air Malta",
+    "airlineIataCode": "W4",
+    "airportIataCode": "CRL",
+    "airportName": "Bruxelles/Charleroi",
+    "direction": "arrivals",
+    "flightNumber": "W4 3662",
+    "id": "20474",
+    "scheduledAt": "2027-01-01T11:45:00+02:00",
+    "status": "scheduled"
+  },
+  {
+    "airline": "Wizz Air Malta",
+    "airlineIataCode": "W4",
+    "airportIataCode": "BSL",
+    "airportName": "Basel",
+    "checkInDesks": [
+      "3",
+      "4",
+      "5"
+    ],
+    "direction": "departures",
+    "flightNumber": "W4 3639",
+    "id": "20484",
+    "scheduledAt": "2027-01-01T12:15:00+02:00",
+    "status": "scheduled"
+  },
+  {
+    "airline": "Wizz Air Malta",
+    "airlineIataCode": "W4",
+    "airportIataCode": "BLL",
+    "airportName": "Billund",
+    "checkInDesks": [
+      "3",
+      "4",
+      "5"
+    ],
+    "direction": "departures",
+    "flightNumber": "W4 3695",
+    "id": "20481",
+    "scheduledAt": "2027-01-01T12:30:00+02:00",
+    "status": "scheduled"
+  },
+  {
+    "airline": "Tarom",
+    "airlineIataCode": "RO",
+    "airportIataCode": "OTP",
+    "airportName": "Bucharest",
+    "codeshares": [
+      "EY 7369",
+      "LY 9533",
+      "TK 8599"
+    ],
+    "direction": "arrivals",
+    "flightNumber": "RO 703",
+    "id": "20483",
+    "scheduledAt": "2027-01-01T13:05:00+02:00",
+    "status": "scheduled"
+  },
+  {
+    "airline": "Tarom",
+    "airlineIataCode": "RO",
+    "airportIataCode": "OTP",
+    "airportName": "Bucharest",
+    "codeshares": [
+      "AF 6610",
+      "EY 7366",
+      "JU 7583",
+      "KL 2739",
+      "LY 9534",
+      "TK 9163"
+    ],
+    "direction": "departures",
+    "flightNumber": "RO 704",
+    "id": "20478",
+    "scheduledAt": "2027-01-01T13:30:00+02:00",
+    "status": "scheduled"
+  },
+  {
+    "airline": "Ryanair",
+    "airlineIataCode": "FR",
+    "airportIataCode": "BGY",
+    "airportName": "Bergamo",
+    "direction": "arrivals",
+    "flightNumber": "FR 3112",
+    "id": "20482",
+    "scheduledAt": "2027-01-01T13:40:00+02:00",
+    "status": "scheduled"
+  },
+  {
+    "airline": "Wizz Air Malta",
+    "airlineIataCode": "W4",
+    "airportIataCode": "LTN",
+    "airportName": "Londra/Luton",
+    "direction": "arrivals",
+    "estimatedAt": "2027-01-01T14:02:00+02:00",
+    "flightNumber": "W4 3652",
+    "id": "20475",
+    "scheduledAt": "2027-01-01T13:40:00+02:00",
+    "status": "delayed"
+  },
+  {
+    "airline": "Ryanair",
+    "airlineIataCode": "FR",
+    "airportIataCode": "BGY",
+    "airportName": "Bergamo",
+    "checkInDesks": [
+      "11",
+      "12"
+    ],
+    "direction": "departures",
+    "flightNumber": "FR 3113",
+    "id": "20485",
+    "scheduledAt": "2027-01-01T14:05:00+02:00",
+    "status": "scheduled"
+  },
+  {
+    "airline": "Wizz Air Malta",
+    "airlineIataCode": "W4",
+    "airportIataCode": "MAD",
+    "airportName": "Madrid",
+    "checkInDesks": [
+      "3",
+      "4",
+      "5"
+    ],
+    "direction": "departures",
+    "flightNumber": "W4 3691",
+    "id": "20490",
+    "scheduledAt": "2027-01-01T14:30:00+02:00",
+    "status": "scheduled"
+  },
+  {
+    "airline": "Austrian Airlines",
+    "airlineIataCode": "OS",
+    "airportIataCode": "VIE",
+    "airportName": "Vienna",
+    "codeshares": [
+      "LH 6382"
+    ],
+    "direction": "arrivals",
+    "flightNumber": "OS 703",
+    "id": "20486",
+    "scheduledAt": "2027-01-01T15:20:00+02:00",
+    "status": "scheduled"
+  },
+  {
+    "airline": "Austrian Airlines",
+    "airlineIataCode": "OS",
+    "airportIataCode": "VIE",
+    "airportName": "Vienna",
+    "checkInDesks": [
+      "9",
+      "10"
+    ],
+    "codeshares": [
+      "LH 6381"
+    ],
+    "direction": "departures",
+    "flightNumber": "OS 704",
+    "gate": "13",
+    "id": "20489",
+    "scheduledAt": "2027-01-01T16:05:00+02:00",
+    "status": "scheduled",
+    "terminal": "T4"
+  },
+  {
+    "airline": "Ryanair",
+    "airlineIataCode": "FR",
+    "airportIataCode": "CRL",
+    "airportName": "Bruxelles/Charleroi",
+    "direction": "arrivals",
+    "flightNumber": "FR 9550",
+    "id": "20479",
+    "scheduledAt": "2027-01-01T16:25:00+02:00",
+    "status": "scheduled"
+  },
+  {
+    "airline": "Ryanair",
+    "airlineIataCode": "FR",
+    "airportIataCode": "CRL",
+    "airportName": "Bruxelles/Charleroi",
+    "checkInDesks": [
+      "11",
+      "12"
+    ],
+    "direction": "departures",
+    "flightNumber": "FR 9551",
+    "id": "20492",
+    "scheduledAt": "2027-01-01T16:55:00+02:00",
+    "status": "scheduled"
+  },
+  {
+    "airline": "Wizz Air Malta",
+    "airlineIataCode": "W4",
+    "airportIataCode": "BSL",
+    "airportName": "Basel",
+    "direction": "arrivals",
+    "flightNumber": "W4 3640",
+    "id": "20487",
+    "scheduledAt": "2027-01-01T17:55:00+02:00",
+    "status": "scheduled"
+  },
+  {
+    "airline": "Wizz Air Malta",
+    "airlineIataCode": "W4",
+    "airportIataCode": "BLL",
+    "airportName": "Billund",
+    "direction": "arrivals",
+    "flightNumber": "W4 3696",
+    "id": "20488",
+    "scheduledAt": "2027-01-01T18:20:00+02:00",
+    "status": "scheduled"
+  },
+  {
+    "airline": "Wizz Air Malta",
+    "airlineIataCode": "W4",
+    "airportIataCode": "LPL",
+    "airportName": "Liverpool",
+    "checkInDesks": [
+      "3",
+      "4",
+      "5"
+    ],
+    "direction": "departures",
+    "flightNumber": "W4 3697",
+    "id": "20494",
+    "scheduledAt": "2027-01-01T18:45:00+02:00",
+    "status": "scheduled"
+  },
+  {
+    "airline": "Wizz Air Malta",
+    "airlineIataCode": "W4",
+    "airportIataCode": "FCO",
+    "airportName": "Roma Fiumicino",
+    "checkInDesks": [
+      "3",
+      "4",
+      "5"
+    ],
+    "direction": "departures",
+    "flightNumber": "W4 3675",
+    "id": "20496",
+    "scheduledAt": "2027-01-01T19:10:00+02:00",
+    "status": "scheduled"
+  },
+  {
+    "airline": "HiSky Europe",
+    "airlineIataCode": "H4",
+    "airportIataCode": "DUB",
+    "airportName": "Dublin",
+    "codeshares": [
+      "A1 3181"
+    ],
+    "direction": "arrivals",
+    "flightNumber": "H4 244",
+    "id": "20491",
+    "scheduledAt": "2027-01-01T21:10:00+02:00",
+    "status": "scheduled"
+  },
+  {
+    "airline": "HiSky Europe",
+    "airlineIataCode": "H4",
+    "airportIataCode": "DUB",
+    "airportName": "Dublin",
+    "checkInDesks": [
+      "12",
+      "11"
+    ],
+    "codeshares": [
+      "A1 3180"
+    ],
+    "direction": "departures",
+    "flightNumber": "H4 243",
+    "id": "20495",
+    "scheduledAt": "2027-01-01T21:50:00+02:00",
+    "status": "scheduled"
+  },
+  {
+    "airline": "Wizz Air Malta",
+    "airlineIataCode": "W4",
+    "airportIataCode": "MAD",
+    "airportName": "Madrid",
+    "direction": "arrivals",
+    "flightNumber": "W4 3692",
+    "id": "20493",
+    "scheduledAt": "2027-01-01T23:30:00+02:00",
+    "status": "scheduled"
+  },
+  {
+    "airline": "Tarom",
+    "airlineIataCode": "RO",
+    "airportIataCode": "OTP",
+    "airportName": "Bucharest",
+    "codeshares": [
+      "AF 6613",
+      "EY 7371",
+      "KL 2722",
+      "LY 9537",
+      "TK 9161"
+    ],
+    "direction": "arrivals",
+    "flightNumber": "RO 709",
+    "id": "20497",
+    "scheduledAt": "2027-01-01T23:55:00+02:00",
+    "status": "scheduled"
+  },
+  {
+    "airline": "Wizz Air Malta",
+    "airlineIataCode": "W4",
+    "airportIataCode": "FCO",
+    "airportName": "Roma Fiumicino",
+    "direction": "arrivals",
+    "flightNumber": "W4 3676",
+    "id": "20499",
+    "scheduledAt": "2027-01-02T00:50:00+02:00",
+    "status": "scheduled"
+  },
+  {
+    "airline": "Wizz Air Malta",
+    "airlineIataCode": "W4",
+    "airportIataCode": "LPL",
+    "airportName": "Liverpool",
+    "direction": "arrivals",
+    "flightNumber": "W4 3698",
+    "id": "20500",
+    "scheduledAt": "2027-01-02T02:25:00+02:00",
+    "status": "scheduled"
+  },
+  {
+    "airline": "Tarom",
+    "airlineIataCode": "RO",
+    "airportIataCode": "OTP",
+    "airportName": "Bucharest",
+    "codeshares": [
+      "AF 6609",
+      "EY 7364",
+      "KL 2703",
+      "LY 9538",
+      "TK 9162"
+    ],
+    "direction": "departures",
+    "flightNumber": "RO 710",
+    "id": "20501",
+    "scheduledAt": "2027-01-02T05:25:00+02:00",
+    "status": "scheduled"
+  },
+  {
+    "airline": "Wizz Air Malta",
+    "airlineIataCode": "W4",
+    "airportIataCode": "DTM",
+    "airportName": "Dortmund",
+    "direction": "departures",
+    "flightNumber": "W4 3655",
+    "id": "20510",
+    "scheduledAt": "2027-01-02T05:30:00+02:00",
+    "status": "scheduled"
+  },
+  {
+    "airline": "Wizz Air Malta",
+    "airlineIataCode": "W4",
+    "airportIataCode": "BVA",
+    "airportName": "Paris/Beauvais",
+    "direction": "departures",
+    "flightNumber": "W4 3663",
+    "id": "20502",
+    "scheduledAt": "2027-01-02T05:45:00+02:00",
+    "status": "scheduled"
+  }
+]
