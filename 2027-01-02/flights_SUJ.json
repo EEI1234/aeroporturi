@@ -1,0 +1,20 @@
+[
+  {
+    "flight": "W93650",
+    "direction": "arrivals",
+    "date": "2027-01-02",
+    "time": "10:40",
+    "scheduledAt": "2027-01-02T10:40:00+02:00",
+    "city": "London (LTN)",
+    "airline": "Wizz Air"
+  },
+  {
+    "flight": "W93649",
+    "direction": "departures",
+    "date": "2027-01-02",
+    "time": "11:30",
+    "scheduledAt": "2027-01-02T11:30:00+02:00",
+    "city": "London (LTN)",
+    "airline": "Wizz Air"
+  }
+]
